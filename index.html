@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كارت الخير</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a4a22">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="كارت الخير">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="claude:search" content="نموذج تطبيق كارت الخير، منصة واحدة لأسرة واعية وطفل متميز، بثلاثة عوالم: عالم الأسنان (ملخص سريع وصفحة اعرف أكتر بالخدمات والعيادة ودليل الأهالي والأسئلة، حجز عبر واتساب، فيديوهات توعية، ركن مرح للأطفال، متجر)، عالم التعليم (منصة مذاكرة من أولى لسادسة ابتدائي: لخّص وخريطة ذهنية وبطاقات ثبّت وأسئلة جرّب وامتحان تجريبي، وصفحة اعرف أكتر)، وعالم الخدمات قريبًا مع فورم «عندك خدمة؟ اكتبها»، وصفحة طلباتي وحجوزاتي بأرقام مرجعية. ألوان أخضر غامق ودهبي على شكل تطبيق موبايل بشريط تنقل سفلي.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f7f1,#04170b);--card:light-dark(#fff,#0b2a17);--ink:light-dark(#10261a,#eaf5ec);--mute:light-dark(#566b5d,#a4bfab);--line:light-dark(#dce8dd,#1d4a2c);--soft:light-dark(#e8f2e7,#0f3520);
+--green:#0c5a2a;--deep:light-dark(#0a4a22,#052812);--gold:#f6b800;--gold2:#ffd54a;--pur:#7b2cbf;--purd:light-dark(#5d1f94,#3a1060);--blue:#1f6fe0;--org:#e2571c;--mint:#2bb39a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2",Cairo,sans-serif;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(24px,4vw,34px)}h3{font-size:19px}
+p{margin:0 0 .8em}
+a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+section{padding-block:26px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+
+<style>
+.top{background:var(--deep);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:10px;border-bottom:3px solid var(--gold)}
+.top .wrap{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Baloo Bhaijaan 2";font-size:22px;font-weight:800;color:var(--gold2);text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:12px}
+.top small{margin-inline-start:auto;opacity:.75;font-size:13px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;min-height:60px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:600}
+nav.tabs a.on{color:var(--green)}
+:root[data-theme=dark] nav.tabs a.on{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.tabs a.on{color:var(--gold)}}
+nav.tabs svg{width:24px;height:24px}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home"><img src="logo-sm.png" alt="">كارت الخير</a>
+  <a class="myo" href="#my-orders" aria-label="طلباتي وحجوزاتي"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>طلباتي</a>
+  <button id="instBtn" class="instb" hidden>⬇ ثبّت التطبيق</button>
+  <small>نسخة تجريبية</small>
+</div></header>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding-block:26px 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1 span{color:var(--gold2)}
+.hero p{font-size:17px;opacity:.92;max-width:32em}
+.hero img{width:min(100%,360px);justify-self:center;border-radius:28px;filter:drop-shadow(0 20px 30px #0007)}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero img{width:min(78%,280px);order:-1}.hero p{margin-inline:auto}}
+.worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:-30px}
+@media(max-width:800px){.worlds{grid-template-columns:1fr}}
+.world{border-radius:24px;padding:20px;display:flex;gap:14px;align-items:center;text-decoration:none;color:#fff;box-shadow:0 14px 30px -18px #000a;border:3px solid var(--gold2)}
+.world .ic{flex:none;width:62px;height:62px;border-radius:18px;background:#ffffff26;display:grid;place-items:center}
+.world p{opacity:.9;font-size:15px;margin:0}
+.world h3{margin:0 0 2px}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;margin-bottom:6px;background:#fff;color:#10261a}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 18px;min-height:48px;background:var(--green);color:#fff;font-weight:700;text-decoration:none}
+.btn.gold{background:var(--gold);color:#2b2000}.btn.ghost{background:var(--soft);color:var(--ink)}.btn.pur{background:var(--pur)}.btn.wa{background:#1fa855}
+.btn.line{background:transparent;border:2px solid #ffffff88;color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.note{font-size:13px;color:var(--mute)}
+.ok{background:#d8f5e0;color:#0c4a22;border-radius:14px;padding:12px 14px;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 14px;min-height:44px;font-weight:600;text-align:center}
+.chip.on{background:var(--pur);border-color:var(--pur);color:#fff}
+.chip:disabled{opacity:.6}
+.chk{display:flex;gap:10px;align-items:center;font-weight:600;margin-top:12px}.chk input{width:22px;height:22px}
+</style>
+
+<style>
+.dhead{background:var(--purd);color:#fff;padding-block:22px 26px}
+.dhead .wrap{display:flex;gap:18px;align-items:center}
+.dhead svg{flex:none;width:96px;height:auto}
+.dhead p{margin:0 0 12px;opacity:.9}
+.dhead .acts{display:flex;flex-wrap:wrap;gap:8px}
+.dl .wrap{flex-direction:column;text-align:center;gap:6px}.dl .acts{justify-content:center}.dl p{max-width:34em;margin-inline:auto}
+.dlogo{width:min(100%,380px);height:auto;filter:drop-shadow(0 12px 20px #0006)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--soft);border-radius:18px;padding:5px;gap:5px;margin-bottom:18px}
+.seg button{border:0;border-radius:14px;padding:10px 4px;min-height:48px;background:transparent;color:var(--ink);font-weight:700;font-size:14px}
+.seg button.on{background:var(--card);box-shadow:0 2px 10px -4px #0003;color:var(--pur)}
+.more{display:flex;align-items:center;gap:14px;background:var(--pur);color:#fff;border-radius:22px;padding:18px 20px;text-decoration:none;margin-top:22px;border:3px solid var(--gold2)}
+.more b{font-size:19px;display:block}.more span{opacity:.85;font-size:14px}.more i{margin-inline-start:auto;font-style:normal;font-size:28px}
+.fun{background:var(--gold2);color:#2b2000;border-radius:24px;padding:20px;overflow:hidden}
+.fact{font-size:19px;font-weight:700;font-family:"Baloo Bhaijaan 2",Cairo;min-height:3.2em}
+.timer{font-family:"Baloo Bhaijaan 2";font-size:56px;font-weight:800;text-align:center;line-height:1}
+.bar{height:12px;background:var(--soft);border-radius:9px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:var(--pur);width:0;transition:width .3s}
+.q .chip{display:block;width:100%;text-align:start;margin:6px 0}
+.q .chip.right{background:#1fa855;border-color:#1fa855;color:#fff}
+.vids{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+.vid{border:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;text-align:start;color:var(--ink)}
+.vid .pv{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:9/16;background:#0b4a6a}
+.vid img{width:100%;height:100%;object-fit:cover;display:block}
+.vid .pl{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:#f6b800;display:grid;place-items:center;box-shadow:0 6px 20px #0006}
+.vid b{display:block;margin-top:8px;font-size:15px}
+#player[hidden]{display:none}
+#player{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 56px) 0 calc(env(safe-area-inset-bottom,0px) + 12px)}
+#player video{max-width:100%;max-height:100%;width:auto;height:100%;aspect-ratio:9/16;background:#000}
+#player .x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:max(12px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:8px;background:#ffffff22;color:#fff;border:0;border-radius:99px;padding:8px 16px;min-height:44px;font-weight:700}
+#player .t{position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);left:max(16px,env(safe-area-inset-left,0px));color:#fff;font-weight:700;max-width:55%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@keyframes bob{50%{transform:translateY(-8px)}}.bob{animation:bob 3s ease-in-out infinite}
+</style>
+
+<style>
+.mhero{background:linear-gradient(#4e1580,#b98ef0 55%,#ebdcfc)}
+.poster{position:relative;max-width:600px;margin:0 auto}
+.poster img{display:block;width:100%;height:auto}
+.hs{position:absolute;border:0;background:transparent;border-radius:18px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,box-shadow .15s}
+.hs:hover,.hs:active{background:#ffffff40;box-shadow:0 0 0 3px #ffd54a}
+.hs:focus-visible{outline:3px solid #ffd54a;outline-offset:0}
+.back{position:absolute;top:10px;right:10px;background:#00000059;color:#fff;text-decoration:none;font-weight:700;font-size:14px;border-radius:99px;padding:8px 14px;min-height:40px;display:flex;align-items:center}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.facts span{background:#ffffff1f;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+.jump{display:flex;gap:8px;overflow-x:auto;padding-block:14px;scrollbar-width:none}.jump a{flex:none;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;text-decoration:none;font-weight:600;font-size:14px}
+.svc{border-inline-start:6px solid var(--c);}
+.svc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px}
+.svc summary::-webkit-details-marker{display:none}
+.svc summary .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--c);display:grid;place-items:center;color:#fff;font-weight:800;font-family:"Baloo Bhaijaan 2";font-size:22px}
+.svc summary b{font-size:18px;display:block}.svc summary span{color:var(--mute);font-size:14px}
+.svc summary::after{content:"+";margin-inline-start:auto;font-size:26px;color:var(--mute)}
+.svc[open] summary::after{content:"−"}
+.svc ul{margin:10px 0;padding-inline-start:20px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.steps div{background:var(--soft);border-radius:12px;padding:10px;font-size:14px}.steps b{display:block;color:var(--pur);font-size:13px}
+:root[data-theme=dark] .steps b{color:var(--gold2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .steps b{color:var(--gold2)}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.aud{border-radius:22px;padding:20px;color:#fff}
+.aud h3{margin-bottom:6px}.aud p{opacity:.92;font-size:15px}
+.ages{display:grid;gap:10px}
+.age{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:start}
+.age b{background:var(--gold);color:#2b2000;border-radius:12px;padding:6px 8px;text-align:center;font-size:14px}
+.vals{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.vals div{background:var(--soft);border-radius:16px;padding:14px}.vals b{display:block;margin-bottom:4px}
+.faq details{border-bottom:1px solid var(--line);padding-block:6px}.faq summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.contact{display:grid;gap:10px}
+.contact a,.contact div{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:12px 14px;text-decoration:none;min-height:52px}
+.contact span{color:var(--mute);font-size:13px;display:block}
+.cta{background:var(--deep);color:#fff;border-radius:24px;padding:24px;text-align:center;border:3px solid var(--gold2)}
+</style>
+
+<style>
+.prod{display:flex;flex-direction:column;gap:6px}
+.prod .img{height:110px;border-radius:14px;display:grid;place-items:center}
+.price{font-size:20px;font-weight:800;color:var(--green)}
+:root[data-theme=dark] .price{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .price{color:var(--gold)}}
+.grade{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);min-height:60px;width:100%;color:var(--ink);text-align:start}
+.grade.lock{background:var(--soft);cursor:default}
+.grade b{font-size:17px}
+.soonbox{text-align:center;padding:40px 20px}
+.soonbox svg{width:min(260px,70%);height:auto}
+dialog{border:0;border-radius:22px;padding:0;max-width:min(520px,92vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog .in{padding:20px}
+</style>
+
+
+<style>
+.store{--sc:var(--pur)}
+.sban{background:var(--sc);color:#fff;border-radius:22px;padding:18px;display:grid;gap:12px;margin-bottom:14px;border:3px solid var(--gold2)}
+.sban b{font-family:"Baloo Bhaijaan 2",Cairo;font-size:24px;display:block;line-height:1.2}.sban span{opacity:.9;font-size:14px}
+.sban ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sban li{display:flex;align-items:center;gap:6px;background:#ffffff26;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700}
+.sbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:10px}
+.ssearch{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px;margin:0;color:var(--mute)}
+.ssearch input{border:0;background:transparent;padding:12px 0;outline:0}
+.sbar select{width:auto;border-radius:14px;background:var(--card)}
+.scats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+.scat{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;min-height:42px;font-weight:700}
+.scat.on{background:var(--sc);border-color:var(--sc);color:#fff}
+.sgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
+@media(max-width:420px){.sgrid{grid-template-columns:1fr 1fr;gap:10px}}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.pimg{position:relative;border:0;border-radius:16px;background:var(--st);display:grid;place-items:center;aspect-ratio:1;padding:0;cursor:pointer}
+.pimg svg{width:78%;height:auto}
+.ptag{position:absolute;top:8px;right:8px;background:var(--gold);color:#2b2000;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px}
+.page{position:absolute;bottom:8px;left:8px;background:#fff;color:#10261a;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px}
+.pname{border:0;background:none;padding:0 4px;text-align:start;color:var(--ink);cursor:pointer;flex:1}
+.pname b{display:block;font-size:15px;line-height:1.35}.pname span{display:block;color:var(--mute);font-size:13px;line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:0 4px 4px}
+.pprice{font-weight:800;font-size:17px;color:var(--ink)}
+.padd{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--sc);color:#fff;border-radius:12px;padding:8px 12px;min-height:40px;font-weight:700;font-size:14px}
+.padd.big,.qty.big{min-height:50px;font-size:16px;padding-inline:18px}
+.qty{display:inline-flex;align-items:center;gap:2px;background:var(--st);border-radius:12px;padding:3px;color:#10261a}
+.qty button{border:0;background:var(--sc);color:#fff;width:34px;height:34px;border-radius:9px;font-size:20px;font-weight:800;display:grid;place-items:center;padding:0}
+.qty.big button{width:44px;height:44px}
+.qty b{min-width:26px;text-align:center}
+.sempty{text-align:center;padding:30px 10px;color:var(--mute);font-weight:600}
+#cbar{position:fixed;z-index:19;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(70px + env(safe-area-inset-bottom,0px));max-width:620px;margin:0 auto;border:0;border-radius:18px;background:var(--sc);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:56px;font-weight:700;box-shadow:0 12px 30px -10px #000a;border:2px solid var(--gold2)}
+#cbar[hidden]{display:none}
+#cbar span{display:flex;align-items:center;gap:6px}
+.cb-n{background:var(--gold);color:#2b2000;border-radius:99px;min-width:28px;height:28px;justify-content:center}
+.cb-go{margin-inline-start:auto;background:#ffffff26;border-radius:10px;padding:6px 10px}
+main{padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+.pd .pdimg{background:var(--st);border-radius:20px;display:grid;place-items:center;padding:10px;margin-bottom:12px}
+.pdpts{padding-inline-start:20px;margin:8px 0 14px}.pdpts li{margin-bottom:4px}
+.pdfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.clist{margin:12px 0;display:grid;gap:8px}
+.cline{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:6px}
+.cimg{background:var(--st);border-radius:12px;display:grid;place-items:center;height:56px}
+.cinfo b{display:block;font-size:14px;line-height:1.3}.cinfo span{color:var(--mute);font-size:13px}
+.coform h3{margin-top:6px}
+.ctot{background:var(--soft);border-radius:14px;padding:12px 14px;margin:14px 0 8px;display:grid;gap:6px}
+.ctot div{display:flex;justify-content:space-between}.ctot .big{border-top:1px dashed var(--line);padding-top:8px;font-size:18px}
+.done{text-align:center}
+dialog{max-height:92vh;overflow:auto}
+</style>
+<style>
+.ogrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.ocard{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 30px -22px #0008}
+.ogal{position:relative;background:#f1e6fc}
+.otrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.otrack::-webkit-scrollbar{display:none}
+.otrack img{flex:none;width:100%;aspect-ratio:3/2;object-fit:cover;scroll-snap-align:center;display:block;cursor:zoom-in}
+.ogal .ptag{top:10px;right:10px}
+.onav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:#ffffffd9;color:#3a1060;font-size:26px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 12px #0003}
+.onav.nx{left:8px}.onav.pv{right:8px}
+.odots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.odots i{width:8px;height:8px;border-radius:99px;background:#ffffff99}.odots i.on{width:22px;background:#fff}
+.obody{padding:16px;display:flex;flex-direction:column;flex:1}
+.obody h3{font-size:21px;margin-bottom:4px}
+.oopts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ochip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:7px 12px;min-height:40px;font-weight:700;font-size:14px}
+.ochip.on{border-color:var(--pur);background:#f1e6fc;color:#3a1060}
+.oin{background:var(--soft);border-radius:14px;padding:8px 12px;margin-bottom:10px}.oin summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}.oin ul{margin:6px 0;padding-inline-start:20px;font-size:15px}
+.opts{margin:0 0 12px;padding-inline-start:20px;font-size:15px;color:var(--ink)}.opts li{margin-bottom:3px}
+.ostock{display:inline-flex;align-items:center;gap:8px;color:#c0262c;font-weight:800;font-size:15px;margin:auto 0 10px}
+:root[data-theme=dark] .ostock{color:#ff8a8e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ostock{color:#ff8a8e}}
+.pulse{width:10px;height:10px;border-radius:50%;background:#ff3b44;box-shadow:0 0 0 0 #ff3b4499;animation:pl 1.6s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px #ff3b4400}100%{box-shadow:0 0 0 0 #ff3b4400}}
+.obook{width:100%;background:linear-gradient(#8a3bd4,#6a22ad);min-height:52px;font-size:17px;border:2px solid var(--gold2)}
+.rsv .rhead{display:flex;gap:12px;align-items:center;margin-bottom:6px}.rsv .rhead img{width:96px;height:64px;object-fit:cover;border-radius:12px;flex:none}.rsv .rhead b{font-size:17px;display:block}
+</style>
+<style>
+.fill{padding-block:26px 0}
+.fillh{background:var(--deep);color:#fff;border-radius:22px;padding:16px 18px;margin-bottom:14px;border:3px solid var(--gold2)}
+.fillh b{font-family:"Baloo Bhaijaan 2",Cairo;font-size:26px;display:block;color:var(--gold2)}.fillh span{opacity:.9;font-size:14px}
+.ups{background:var(--soft);border-radius:16px;padding:12px;margin-top:14px;display:grid;gap:6px}
+.ups>b{font-size:16px}
+.upr{display:grid;grid-template-columns:22px 44px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border-radius:12px;padding:6px 10px;margin:0;font-weight:600;cursor:pointer}
+.upr input{width:20px;height:20px;accent-color:#7b2cbf}.upr .cimg{height:44px;width:44px}.upn{font-size:14px}
+</style>
+<style>
+.ehead{background:var(--blue)}
+.ehead .acts{display:flex;gap:8px;flex-wrap:wrap}
+.esteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.esteps{grid-template-columns:1fr 1fr}}
+.esteps div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.esteps b{display:flex;align-items:center;gap:6px;font-size:16px}.esteps b span{background:var(--blue);color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:13px}
+.esteps small{color:var(--mute);font-size:13px;display:block;line-height:1.4;margin-top:2px}
+.egrades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:420px){.egrades{grid-template-columns:1fr 1fr}}
+.egcard{border:0;border-radius:20px;background:var(--gt);color:#10261a;padding:14px 12px;text-align:start;display:flex;flex-direction:column;gap:2px;min-height:110px;position:relative;overflow:hidden;box-shadow:0 10px 20px -16px #000}
+.egcard .egn{font-family:"Baloo Bhaijaan 2",Cairo;font-size:44px;font-weight:800;line-height:1;opacity:.85}
+.egcard b{font-size:17px}.egcard small{opacity:.75;font-weight:600}
+.ecrumb{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:10px;font-size:14px}
+.ecrumb button{border:0;background:var(--soft);color:var(--ink);border-radius:99px;padding:6px 12px;min-height:36px;font-weight:700}
+.ecrumb span{color:var(--mute)}
+.esubs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.escard{display:flex;gap:12px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;color:var(--ink)}
+.esic{flex:none;width:56px;height:56px;border-radius:16px;background:#e3eeff;color:#174fa6;display:grid;place-items:center;font-weight:800;font-size:18px;font-family:"Baloo Bhaijaan 2",Cairo}
+.estx{flex:1;display:block}.estx b{display:block;font-size:16px}.estx small{color:var(--mute);font-size:13px;display:block}
+.ebar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0 2px}.ebar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.eshead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.epct{text-align:center;background:#e3eeff;color:#174fa6;border-radius:16px;padding:6px 12px}.epct b{display:block;font-size:20px}.epct small{font-size:12px}
+.eexam{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:2px solid var(--gold2);background:var(--deep);color:#fff;border-radius:18px;padding:14px;margin:14px 0}
+.eexam span{font-size:28px}.eexam b{display:block;font-size:17px}.eexam small{opacity:.85}.eexam i{margin-inline-start:auto;font-style:normal;font-size:22px}
+.eunit{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.eunit summary{cursor:pointer;padding:12px 14px;display:flex;flex-direction:column;gap:2px;list-style:none;min-height:52px}
+.eunit summary::-webkit-details-marker{display:none}.eunit summary small{color:var(--mute)}
+.elist{display:grid;border-top:1px solid var(--line)}
+.erow{display:flex;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:10px 14px;text-align:start;min-height:52px}
+.erow:last-child{border-bottom:0}
+.ern{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:13px}
+.erow.half .ern{background:#fff1cc;color:#7a5800}.erow.done .ern{background:#1fa855;color:#fff}
+.ert{flex:1;font-weight:600}.erow i{color:var(--mute);font-style:normal}
+.elhead small{color:var(--blue);font-weight:700}
+:root[data-theme=dark] .elhead small{color:#8fb8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .elhead small{color:#8fb8ff}}
+.etabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:16px;padding:4px;margin:12px 0}
+.etabs button{border:0;background:none;border-radius:12px;min-height:46px;font-weight:800;color:var(--ink);font-size:15px}
+.etabs button.on{background:var(--blue);color:#fff}
+.esum{padding-inline-start:20px;margin:0}.esum li{margin-bottom:6px}
+.eterms{display:grid;gap:6px}.eterms div{background:var(--soft);border-radius:12px;padding:8px 12px}.eterms b{display:block}.eterms span{font-size:15px}
+.etip{background:#fff6dd;color:#6b5200;border-radius:12px;padding:8px 12px;margin-top:12px;font-size:15px}
+.eprog{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;font-weight:700;font-size:14px;margin-bottom:8px}
+.ecard{width:100%;min-height:220px;border:2px solid #bcd4fb;background:#e3eeff;color:#10261a;border-radius:22px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer}
+.ecard.flip{background:#fff;border-color:var(--blue)}
+.ecq{font-size:20px;font-weight:800;line-height:1.5}.eca{font-size:18px;color:#174fa6;font-weight:700;line-height:1.6;text-align:start}
+.ecard small{color:#566b8d}
+.ecbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.eqq{font-size:19px;font-weight:800;line-height:1.5}
+.eopt{display:block;width:100%;text-align:start;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;margin:8px 0;font-size:17px;min-height:52px}
+.eopt.ok{border-color:#1fa855;background:#d8f5e0;color:#0c4a22;font-weight:800}.eopt.x{border-color:#e0454b;background:#ffe3e4;color:#7a1d22}
+.efb{border-radius:12px;padding:10px 12px;font-weight:600}.efb.good{background:#d8f5e0;color:#0c4a22}.efb.bad{background:#fff1cc;color:#6b5200}
+.escore{width:120px;height:120px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:conic-gradient(var(--blue) calc(var(--p)*1%),var(--soft) 0)}
+.escore b{background:var(--card);width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:24px}
+.ewrong{text-align:start;background:var(--soft);border-radius:14px;padding:10px 14px;margin:10px 0}
+.enav{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+.espin{width:44px;height:44px;border-radius:50%;border:5px solid var(--soft);border-top-color:var(--blue);margin:auto;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.mm{padding:14px}.mmc{text-align:center;background:var(--blue);color:#fff;border-radius:18px;padding:12px 14px;font-weight:800;font-size:1.15em;margin:0 auto 14px;max-width:92%}
+.mmg{display:block;font-weight:500;font-size:.8em;margin-top:4px;opacity:.95}
+.mmt{border-inline-start:3px solid var(--blue);margin-inline-start:10px;padding-inline-start:16px}
+.mmb{position:relative;margin:0 0 12px;border:2px solid hsl(var(--h) 55% 50%);border-radius:14px;background:hsl(var(--h) 70% 50%/.09);padding:8px 10px}
+.mmb::before{content:"";position:absolute;inset-inline-start:-21px;top:17px;width:19px;border-top:3px solid var(--blue)}
+.mmh{font-weight:800;margin-bottom:4px}.mmh i{display:inline-block;width:11px;height:11px;border-radius:50%;background:hsl(var(--h) 60% 48%);margin-inline-end:6px}
+.mml{display:inline-block;margin:3px 2px;padding:4px 10px;border-radius:14px;background:var(--card);border:1px solid hsl(var(--h) 55% 50%/.55);font-size:.95em;line-height:1.5;max-width:100%;overflow-wrap:anywhere}
+.emhero{background:var(--blue);color:#fff;padding-block:28px 34px}
+.emhero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:760px){.emhero .wrap{grid-template-columns:1fr}}
+.emhero p{opacity:.92;font-size:17px}
+.esteps.big{grid-template-columns:1fr 1fr}.esteps.big div{background:#ffffff1f;border-color:#ffffff33;color:#fff}.esteps.big small{color:#e3eeff}.esteps.big b span{background:var(--gold);color:#2b2000}
+.eplan{display:grid;gap:8px}.eplan div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.eplan b{background:#e3eeff;color:#174fa6;border-radius:12px;padding:6px 8px;text-align:center;font-size:14px;align-self:start}
+</style>
+<style>
+.fsteps{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fsteps li{background:#ffffff1f;border-radius:14px;padding:8px 10px;font-size:13px;line-height:1.4}.fsteps b{display:block;color:var(--gold2);font-size:15px}
+.svform{max-width:620px;margin:0 auto;text-align:start}
+.svtype{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.svtype label{margin:0;display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;font-size:15px}
+.svtype input{width:20px;height:20px;accent-color:#e2571c}
+.svtype label:has(input:checked){border-color:#e2571c;background:#fff0e8;color:#5c2208}
+.svcats{display:flex;flex-wrap:wrap;gap:6px}
+.svhero{background:var(--org);color:#fff;border-radius:22px;padding:20px;margin-bottom:16px;border:3px solid var(--gold2)}
+.svhero h2{margin:0 0 4px}.svhero p{margin:0;opacity:.92}
+</style>
+<style>
+.fhead{display:flex;flex-direction:column;margin:6px 0 10px}.fhead b{font-family:"Baloo Bhaijaan 2",Cairo;font-size:22px}.fhead span{color:var(--mute);font-size:14px}
+.fhead.sub{margin-top:24px;padding-top:16px;border-top:1px dashed var(--line)}
+.pimg.ph{background:#fff;padding:6px}
+.pdgal{display:grid;gap:8px;width:100%}.pdgal img{width:100%;border-radius:14px;display:block}
+</style>
+<style>
+.eoff .obook{background:linear-gradient(#3d82ea,#1f5fc4)}.eoff .ochip.on{border-color:var(--blue);background:#e3eeff;color:#123a7a}
+.eoff .ogal{background:#eef4ff}
+.obag{background:#e3eeff;color:#123a7a;border-radius:12px;padding:8px 12px;margin:8px 0 10px;font-size:15px}
+.obody select{margin-bottom:4px}
+</style>
+<style>.today{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 10px;background:#ffffff1f;border:1px solid #ffffff33;border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px;margin-bottom:12px}.today svg{color:var(--gold2)}.today .th{opacity:.8;font-weight:600}</style>
+<style>.otrack img{object-fit:contain;background:#f1e6fc}.offers .otrack img{aspect-ratio:1}.eoff .otrack img{background:#eef4ff}.kposter{display:block;width:100%;border-radius:20px;margin:0 0 14px;box-shadow:0 12px 26px -18px #000a}</style>
+<style>
+.etabs button{font-size:13px;padding-inline:2px;line-height:1.3}
+.elok{background:#e3eeff;color:#123a7a;border-radius:14px;padding:12px 14px;font-weight:600}
+.elist2{margin-bottom:16px;border:2px solid var(--gold2)}
+.lrow{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0}
+.lrow>button:first-child{flex:1;border:0;background:none;text-align:start;color:var(--ink);padding:6px 0;min-height:44px}
+.lrow b{display:block;font-size:15px}.lrow small{color:var(--mute);font-size:13px}
+.lrow.due small{color:#c0262c;font-weight:700}
+.lx{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #1fa855;background:none;color:#1fa855;font-weight:800}
+.elater .chip.on{background:var(--blue);border-color:var(--blue)}
+.hrem{display:block;background:#ffffff1f;border:1.5px solid var(--gold);color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:10px 14px;margin:16px 0 0;max-width:30em}
+</style>
+<style>
+.toast{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(140px + env(safe-area-inset-bottom,0px));max-width:min(92vw,480px);background:#10261a;color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;box-shadow:0 10px 30px #0006;text-align:center}
+.toast.err{background:#a3262b}
+.ferr{display:block;color:#c0262c;font-size:13px;font-weight:700;margin-top:4px}
+:root[data-theme=dark] .ferr{color:#ff8a8e}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ferr{color:#ff8a8e}}
+[aria-invalid=true]{border-color:#e0454b!important;box-shadow:0 0 0 3px #e0454b33}
+#netb{position:sticky;top:0;z-index:30;background:#7a5800;color:#fff;font-weight:700;font-size:14px;padding:8px 14px;text-align:center}
+.myo{display:inline-flex;align-items:center;gap:4px;color:#fff;text-decoration:none;font-weight:700;font-size:13px;background:#ffffff1a;border-radius:99px;padding:6px 10px;min-height:36px;margin-inline-start:auto}
+.myo+.instb,.myo~small{margin-inline-start:8px}
+.ordc{margin-bottom:10px}.ordh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+.ost{font-size:13px;font-weight:800;border-radius:99px;padding:3px 10px;background:var(--soft)}.ost.sent{background:#fff1cc;color:#6b5200}.ost.confirmed,.ost.done{background:#d8f5e0;color:#0c4a22}.ost.cancelled{background:#ffe3e4;color:#7a1d22}
+.sentok{opacity:.85}
+.imgerr{visibility:hidden}
+.perr{position:absolute;bottom:30%;left:16px;right:16px;text-align:center;color:#fff;background:#a3262b;border-radius:12px;padding:10px}
+</style>
+<main id="app"></main>
+
+<nav class="tabs" aria-label="التنقل">
+  <a href="#home" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a>
+  <a href="#dental" data-t="dental"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7 .5 3 1 6.5 3 6.5s2-4 4-4 2 4 4 4 2.5-3.5 3-6.5c.5-2.5 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg>الأسنان</a>
+  <a href="#edu" data-t="edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>التعليم</a>
+  <a href="#services" data-t="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>الخدمات</a>
+</nav>
+
+<div id="player" hidden><span class="t" id="pTitle"></span><button class="x" id="pClose">✕ إغلاق</button><video id="pVid" controls playsinline preload="metadata"></video><p id="pErr" class="perr" hidden>الفيديو مش راضي يشتغل دلوقتي — اتأكد من النت وجرّب تاني.</p></div>
+<dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MARKUP=0.20, sell=p=>Math.ceil(p*(1+MARKUP)/5)*5;
+const pad=n=>String(n).padStart(2,'0'), ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const CLINIC={doc:'د/ إسلام زغلول القحف',addr:'برج الأطباء – سيدي غازي – كفر الشيخ',phone:'010 9763 4453',tel:'+201097634453',wa:'201001228686',waTxt:'+20 10 0122 8686',mail:'islamzaghloul12345@gmail.com',fb:'https://www.facebook.com/alam.elasnan'};
+
+const tooth=(c='#fff')=>`<path d="M30 8c-11 0-18 8-18 18 0 13 7 19 9 30 2 12 4 26 13 26s8-16 16-16 7 16 16 16 11-14 13-26c2-11 9-17 9-30C88 16 81 8 70 8c-9 0-12 4-20 4S39 8 30 8z" fill="${c}"/>`;
+const face=`<circle cx="38" cy="38" r="6" fill="#2b1040"/><circle cx="62" cy="38" r="6" fill="#2b1040"/><circle cx="40" cy="36" r="2" fill="#fff"/><circle cx="64" cy="36" r="2" fill="#fff"/><path d="M38 52q12 11 24 0" stroke="#2b1040" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="27" cy="50" rx="6" ry="4" fill="#ff8fb0"/><ellipse cx="73" cy="50" rx="6" ry="4" fill="#ff8fb0"/>`;
+const mascot=(cls='')=>`<svg class="${cls}" viewBox="0 0 100 92" aria-hidden="true">${tooth('#fff')}${face}</svg>`;
+
+const V={};
+let st={dm:'fun',et:'grades',bk:{svc:null,who:'me',date:null,per:null,name:'',phone:'',wa:true,note:'',age:''}};
+/* ================= CORE: validation, refs, toasts, orders, navigation ================= */
+const toDigits=s=>String(s??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[\s\-+]/g,'').replace(/^20(?=1)/,'0').replace(/^0020(?=1)/,'0');
+const vPhone=s=>/^01[0125]\d{8}$/.test(toDigits(s));
+const vName=s=>String(s??'').trim().length>=2;
+const clean=s=>String(s??'').replace(/\s+/g,' ').trim();
+function refNo(p){const d=new Date(),z=n=>String(n).padStart(2,'0');let r='';const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';const b=new Uint8Array(4);try{crypto.getRandomValues(b)}catch(e){for(let i=0;i<4;i++)b[i]=Math.random()*256}for(const x of b)r+=A[x%A.length];return `${p}-${String(d.getFullYear()).slice(2)}${z(d.getMonth()+1)}${z(d.getDate())}-${r}`}
+function toast(msg,type){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t)}
+ t.className='toast '+(type||'ok');t.textContent=msg;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>{t.hidden=true},type=='err'?4200:2600)}
+function fieldErr(id,msg){const el=document.getElementById(id);if(!el)return;el.setAttribute('aria-invalid','true');let m=document.getElementById('err-'+id);if(!m){m=document.createElement('small');m.id='err-'+id;m.className='ferr';el.insertAdjacentElement('afterend',m)}m.textContent=msg}
+function clearErrs(root){(root||document).querySelectorAll('.ferr').forEach(x=>x.remove());(root||document).querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'))}
+/* rules: [id, kind, label] kind: name|phone|req */
+function check(rules,root){clearErrs(root);let first=null;
+ for(const[id,k,label]of rules){const el=document.getElementById(id);if(!el)continue;const v=el.value;let bad='';
+  if(k=='name'&&!vName(v))bad='اكتب الاسم (حرفين على الأقل)';
+  else if(k=='phone'&&!vPhone(v))bad='اكتب رقم موبايل مصري صحيح من ١١ رقم يبدأ بـ 010 أو 011 أو 012 أو 015';
+  else if(k=='req'&&!clean(v))bad='اكتب '+label;
+  if(bad){fieldErr(id,bad);first=first||el}}
+ if(first){first.focus();toast('في بيانات ناقصة أو غلط — راجع الخانات اللي باللون الأحمر','err');return false}return true}
+/* orders history (no phone/address stored) */
+let ORD=[];try{ORD=JSON.parse(localStorage.getItem('kk_orders')||'[]')||[]}catch(e){}
+const saveOrd=()=>{try{localStorage.setItem('kk_orders',JSON.stringify(ORD.slice(0,60)))}catch(e){}};
+function addOrder(o){const i=ORD.findIndex(x=>x.ref==o.ref);if(i>=0)ORD[i]={...ORD[i],...o};else ORD.unshift({...o,date:new Date().toISOString(),status:'new'});saveOrd()}
+const ST_LABEL={new:'جاهز — لسه ما اتبعتش',sent:'اتبعت — مستني تأكيد العيادة',confirmed:'مؤكد',done:'مكتمل',cancelled:'ملغي'};
+const waHref=msg=>`https://wa.me/${CLINIC.wa}?text=${encodeURIComponent(msg)}`;
+const waBtn=(msg,ref,label)=>`<a class="btn wa" style="width:100%" data-sent="${ref}" href="${waHref(msg)}" target="_blank" rel="noopener">${label}</a>`;
+/* same payload twice within 10 min -> same ref, no duplicate */
+const RECENT={};
+function onceRef(prefix,payload){const k=prefix+'|'+payload;const r=RECENT[k];if(r&&Date.now()-r.t<600000)return{ref:r.ref,dup:true};const ref=refNo(prefix);RECENT[k]={ref,t:Date.now()};return{ref,dup:false}}
+const COV={};document.addEventListener('input',e=>{const t=e.target;if(/^o(Name|Phone|City|Addr|Note|Gov)$/.test(t.id))COV[t.id]=t.value});document.addEventListener('change',e=>{if(e.target.id=='oGov')COV.oGov=e.target.value});
+const lockSubmit=f=>{if(!f)return true;const t=+f.dataset.busy||0;if(Date.now()-t<1500)return false;f.dataset.busy=Date.now();const b=f.querySelector('button:not([type=button])');if(b){b.disabled=true;setTimeout(()=>{if(b.isConnected)b.disabled=false},1500)}return true};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-sent]');if(!a)return;const ref=a.dataset.sent,o=ORD.find(x=>x.ref==ref);
+ if(o){if(o.status=='new')o.status='sent';saveOrd();if(o.cart&&CART[o.cart]){CART[o.cart]={};saveCart();refreshStore(o.cart)}}
+ a.classList.add('sentok');a.textContent='✓ اتفتح واتساب — دوس «إرسال» هناك';toast('اتفتح واتساب بالرسالة جاهزة. متنساش تدوس «إرسال».')});
+/* my orders page */
+V['my-orders']=()=>{setTimeout(cloudTrack,0);const T={booking:'حجز كشف',order:'طلب من المتجر',reserve:'حجز عرض',service:'عالم الخدمات'};
+ return `<section class="wrap"><h2>طلباتي وحجوزاتي</h2><p class="note">بتتحفظ على الموبايل ده. ${CLOUD.url?'الحالة بتتحدّث لوحدها أول ما العيادة تأكد.':'حالة «مؤكد/مكتمل» هتتحدّث تلقائي لما نربط التطبيق بقاعدة البيانات.'}</p>
+ ${ORD.length?ORD.map(o=>`<div class="card ordc"><div class="ordh"><b><bdi>${esc(o.ref)}</bdi></b><span class="ost ${o.status}">${ST_LABEL[o.status]||o.status}</span></div>
+  <div>${T[o.type]||''} · ${esc(o.title||'')}</div>${o.total?`<div class="note">الإجمالي: ${egp(o.total)}</div>`:''}
+  <div class="note">${new Date(o.date).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}</div>
+  <a class="btn ghost" style="margin-top:8px" data-sent="${esc(o.ref)}" href="${waHref('متابعة '+(T[o.type]||'طلب')+' رقم '+o.ref+' – كارت الخير')}" target="_blank" rel="noopener">تابع على واتساب</a></div>`).join('')
+ :`<div class="card soonbox"><h3>لسه مفيش طلبات</h3><p class="note">أي حجز أو طلب تعمله هيظهر هنا برقمه المرجعي.</p><a class="btn" href="#dental-store" style="background:var(--green)">روح المتجر</a></div>`}<p class="note" style="text-align:center;margin-top:28px"><a href="admin.html" style="color:inherit;opacity:.7">دخول العيادة (للموظفين)</a></p></section>`};
+/* ---------- cloud (Supabase) – optional; WhatsApp stays the main channel ----------
+   Only the PUBLIC anon key goes here. Visitors can only call submit_order/track_orders; RLS blocks everything else. */
+const CLOUD={url:'https://rvzzatgkrfsyrwlkkrop.supabase.co',key:'sb_publishable_T3N6-1la1FerUGpfnxrbxA_n0lO7mju'};
+const CQ=[];
+async function cloudRpc(fn,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+ try{const r=await fetch(CLOUD.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',apikey:CLOUD.key},body:JSON.stringify(body)});
+  if(!r.ok){const e=new Error('http '+r.status);e.status=r.status;throw e}return r.json()}finally{clearTimeout(t)}}
+function cloudSave(p){if(!CLOUD.url||!CLOUD.key)return;
+ cloudRpc('submit_order',{p}).then(()=>{const o=ORD.find(x=>x.ref==p.ref);if(o){o.cloud=1;saveOrd()}})
+ .catch(e=>{if(!(e.status>=400&&e.status<500)&&!CQ.some(x=>x.ref==p.ref))CQ.push(p)})}
+function cloudFlush(){if(!navigator.onLine)return;CQ.splice(0).forEach(cloudSave)}
+addEventListener('online',cloudFlush);setInterval(cloudFlush,60000);
+let TRACKED=0;
+async function cloudTrack(){if(!CLOUD.url||!CLOUD.key||Date.now()-TRACKED<20000)return;
+ const items=ORD.filter(o=>o.tail&&!['done','cancelled'].includes(o.status)).slice(0,30).map(o=>({ref:o.ref,tail:o.tail}));if(!items.length)return;TRACKED=Date.now();
+ try{const rows=await cloudRpc('track_orders',{items});let ch=0;
+  for(const r of rows){const o=ORD.find(x=>x.ref==r.ref);if(o&&r.status!='new'&&o.status!=r.status){o.status=r.status;ch=1}}
+  if(ch){saveOrd();if(location.hash=='#my-orders')render()}}catch(e){}}
+const tail3=p=>String(p||'').slice(-3);
+/* ---------- navigation history (back button) ---------- */
+const snap=()=>({h:location.hash,g:ES.g,s:ES.s,l:ES.l,tab:ES.tab,ex:!!ES.exam,et:st.et,dm:st.dm});
+let POPPING=false;
+function navPush(){try{history.pushState({kk:snap()},'')}catch(e){}}
+function navSave(){try{history.replaceState({...(history.state||{}),kk:snap()},'')}catch(e){}}
+function navRestore(k){ES.g=k.g;ES.s=k.s;ES.l=k.l;ES.tab=k.tab||'s';ES.exam=null;if(k.ex&&ES.s!=null)ES.l=null;st.et=k.et||'grades';st.dm=k.dm||'fun';EF=null;EQ=null;if(ES.g!=null&&!EG[ES.g])eLoad(ES.g)}
+addEventListener('popstate',e=>{
+ if($('#dlg').open){POPPING=true;$('#dlg').close();POPPING=false}
+ if(!$('#player').hidden){POPPING=true;closePlayer();POPPING=false}
+ const k=e.state&&e.state.kk;
+ if(k&&k.h==location.hash){navRestore(k);render()}
+ else if(!k&&(location.hash=='#edu'||location.hash=='')){ES.g=null;ES.s=null;ES.l=null;ES.exam=null;render()}
+});
+function dlgOpen(){const d=$('#dlg');if(d.open)return;d.showModal();try{history.pushState({kk:snap(),dlg:1},'')}catch(e){}}
+$('#dlg').addEventListener('close',()=>{if(!POPPING&&history.state&&history.state.dlg)history.back()});
+document.addEventListener('input',e=>{const t=e.target,b=st.bk;if(t.id=='bkName')b.name=t.value;else if(t.id=='bkPhone')b.phone=t.value;else if(t.id=='bkNote')b.note=t.value;else if(t.id=='bkWa')b.wa=t.checked;else if(t.id=='bkAge')b.age=t.value;if(t.getAttribute&&t.getAttribute('aria-invalid')){t.removeAttribute('aria-invalid');document.getElementById('err-'+t.id)?.remove()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id=='bkWa')st.bk.wa=t.checked;if(t.id=='bkAge')st.bk.age=t.value});
+/* ---------- network ---------- */
+function netBanner(){let b=document.getElementById('netb');if(navigator.onLine){if(b)b.hidden=true;return}
+ if(!b){b=document.createElement('div');b.id='netb';b.setAttribute('role','alert');b.textContent='مفيش اتصال بالإنترنت — اللي اتحمّل قبل كده شغال، وباقي الحاجات هتشتغل أول ما النت يرجع.';document.body.prepend(b)}b.hidden=false}
+addEventListener('offline',netBanner);addEventListener('online',()=>{netBanner();toast('النت رجع ✓')});
+addEventListener('error',e=>{const t=e.target;if(t&&t.tagName=='IMG'&&!t.dataset.err){t.dataset.err=1;t.classList.add('imgerr');t.alt=t.alt||'الصورة مش متاحة دلوقتي'}},true);
+
+
+/* ================= HOME ================= */
+function todayStr(){const d=new Date();let g='',h='';
+ try{g=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){g=d.toDateString()}
+ try{h=new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d).replace(/\s*هـ$/,'')+' هـ'}catch(e){}
+ return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>${g}</span>${h?`<span class="th">${h}</span>`:''}`}
+V.home=()=>`
+<div class="hero"><div class="wrap">
+  <div>
+    <div class="today">${todayStr()}</div>
+    <h1>كارت الخير<br><span>منصة واحدة.. لأسرة واعية وطفل متميز</span></h1>
+    <p>احجز ميعادك عند دكتور الأسنان، ذاكر دروسك، واطلب اللي محتاجه — كله من مكان واحد.</p>
+    <a class="btn gold" href="#dental">ابدأ من عالم الأسنان</a>${lDue().length?`<a class="hrem" href="#edu">📌 ${lDue().length==1?'عندك درس قلت هتراجعه النهارده':'عندك '+ar(lDue().length)+' دروس قلت هتراجعهم النهارده'} ←</a>`:''}
+  </div>
+  <img src="logo.png" alt="شعار كارت الخير">
+</div></div>
+<div class="wrap">
+  <div class="worlds">
+    <a class="world" href="#dental" style="background:var(--pur)"><div class="ic"><svg width="38" height="36" viewBox="0 0 100 92">${tooth('#fff')}</svg></div>
+      <div><span class="pill">متاح الآن</span><h3>عالم الأسنان</h3><p>حجز، فيديوهات توعية، ركن للأطفال، ومتجر.</p></div></a>
+    <a class="world" href="#edu" style="background:var(--blue)"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></div>
+      <div><span class="pill">ابتدائي متاح · الباقي فبراير</span><h3>عالم التعليم</h3><p>من أولى لسادسة ابتدائي، ومتجر أدوات مدرسية.</p></div></a>
+    <a class="world" href="#services" style="background:var(--org)"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div>
+      <div><span class="pill">قريبًا</span><h3>عالم الخدمات</h3><p>عندك خدمة أو محتاج خدمة؟ اكتبها وإحنا نوصّلها.</p></div></a>
+  </div>
+</div>`;
+
+/* ================= DENTAL (summary) ================= */
+const FACTS=['مينا السن أقوى مادة في جسم الإنسان — أقوى من العضم كمان!','بُقك بيعمل لعاب طول اليوم، وده بيغسل السنان ويحميها من التسوس.','بصمة سنانك مميزة زي بصمة صباعك.','أسنان اللبن عددها ٢٠، والأسنان الدائمة ٣٢.','غيّر فرشتك كل ٣ لـ ٤ شهور، أو بعد أي دور برد.','المشروبات الغازية فيها أحماض بتضعف المينا — اشرب مية بعدها.'];
+const QUIZ=[{q:'كام مرة نغسل سناننا في اليوم؟',a:['مرة واحدة','مرتين على الأقل','لما نفتكر'],c:1},{q:'كام دقيقة لازم نفرّش؟',a:['دقيقتين','١٠ ثواني','نص ساعة'],c:0},{q:'إيه أكتر حاجة بتسبب التسوس؟',a:['الجزر','السكريات','المية'],c:1},{q:'ضرس ٦ سنين… لبن ولا دائم؟',a:['لبن وهيقع','دائم ومش هيتغير'],c:1}];
+const SVCS=[['check','كشف عام','لو مش متأكد'],['treat','علاج وحشو','وجع، تسوس، عصب، تنظيف'],['cos','تجميل','تبييض، ابتسامة'],['ortho','تقويم','زحام أو اعوجاج'],['impl','زراعة','تعويض سنة ناقصة'],['pros','تركيبات','طرابيش، كباري، أطقم'],['surg','جراحة الوجه والفكين','ضرس عقل، كسور، أكياس، لثة'],['kids','أسنان أطفال','']];
+const PER=['صباحًا','ظهرًا','مساءً'];
+const VIDS=[['01-brushing','إزاي تغسل سنانك صح','١:٠٩ د'],['02-count','سنانك عددها كام؟','٣٣ ث'],['03-order','ترتيب سنانك وأساميها','٤٥ ث'],['04-timing','إمتى سنانك بتتبدّل؟','٤٨ ث'],['05-problems','أشهر ٥ مشاكل في الأسنان','٥١ ث']];
+let factI=0,quizI=0,score=0,tmr=null,tleft=120;
+
+V.dental=()=>`
+<div class="dhead dl"><div class="wrap">
+  <img class="dlogo" src="dental-logo.png" alt="عالم الأسنان لكل البيت">
+  <div><h2 class="sr">عالم الأسنان</h2><p style="font-size:18px;font-weight:700;line-height:1.5">عالم متكامل معمول علشان ماتشيلش هم أسنانك: حجز سهل، معلومة تثق فيها، ورعاية لكل البيت من أول سنة لبن لحد ابتسامة تفضل معاك العمر كله.</p>
+  <div class="acts"><button class="btn gold" data-dm="book" data-go="1">احجز ميعاد</button><a class="btn line" href="#dental-more">اعرف أكتر</a></div></div>
+</div></div>
+<section class="wrap">
+  <div class="seg" role="tablist">
+    ${[['fun','ركن المرح'],['vid','فيديوهات'],['book','احجز'],['shop','المتجر']].map(([k,n])=>`<button data-dm="${k}" class="${st.dm==k?'on':''}">${n}</button>`).join('')}
+  </div>
+  <div id="dm">${{fun:dentFun,vid:dentVideos,book:dentBook,shop:offers}[st.dm]()}</div>
+  <a class="more" href="#dental-more"><svg width="46" height="42" viewBox="0 0 100 92">${tooth('#fff')}</svg><div><b>اعرف أكتر عن عالم الأسنان</b><span>الخدمات بالتفصيل، العيادة، دليل الأهالي، الأسئلة، والعنوان</span></div><i>←</i></a>
+</section>`;
+
+const dentFun=()=>`
+<div class="two">
+  <div class="fun">
+    <div style="display:flex;gap:12px;align-items:center"><svg width="70" height="64" viewBox="0 0 100 92" class="bob">${tooth('#fff')}${face}</svg><h3 style="margin:0">سنّونة بتقولك…</h3></div>
+    <p class="fact" id="fact" style="margin-top:10px">${FACTS[factI]}</p>
+    <button class="btn" id="nextFact" style="background:#2b2000">معلومة تانية</button>
+  </div>
+  <div class="card">
+    <h3>دقيقتين تفريش مع سنّونة</h3>
+    <p class="note">شغّل التايمر وفرّش — كل ٣٠ ثانية انقل لجزء تاني من بُقك.</p>
+    <div class="timer" id="tm">٢:٠٠</div>
+    <div class="bar"><i id="tb"></i></div>
+    <p id="zone" style="text-align:center;font-weight:700">جاهز؟</p>
+    <div style="display:flex;gap:8px;justify-content:center"><button class="btn pur" id="tStart">ابدأ</button><button class="btn ghost" id="tReset">من الأول</button></div>
+  </div>
+</div>
+<div class="card q" id="quiz" style="margin-top:16px">${quizHTML()}</div>`;
+
+function quizHTML(){
+  if(quizI>=QUIZ.length)return `<h3>خلصت المسابقة!</h3><p class="fact">نتيجتك ${ar(score)} من ${ar(QUIZ.length)}${score==QUIZ.length?' — بطل الأسنان!':''}</p><button class="btn pur" id="qAgain">العب تاني</button>`;
+  const x=QUIZ[quizI];
+  return `<h3>مسابقة سنّونة (${ar(quizI+1)} من ${ar(QUIZ.length)})</h3><p style="font-weight:700">${x.q}</p>${x.a.map((a,i)=>`<button class="chip" data-qa="${i}">${a}</button>`).join('')}<p id="qMsg" class="note"></p>`;
+}
+
+const dentVideos=()=>`<p class="note" style="margin-bottom:14px">فيديوهات توعية قصيرة بصوت سنّونة — للكبار والصغار.</p>
+<div class="vids">${VIDS.map(([f,t,d],i)=>`<button class="vid" data-play="${i}" aria-label="شغّل: ${t}"><span class="pv"><img src="videos/${f}.jpg" alt=""><span class="pl"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#2b2000"/></svg></span></span><b>${t}</b><span class="note">${d}</span></button>`).join('')}</div>`;
+
+function dentBook(){
+  const b=st.bk,days=[],t=new Date();
+  for(let i=0;i<14&&days.length<8;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);if(d.getDay()!==5)days.push(d)}
+  const ready=b.svc&&b.date&&b.per;
+  return `
+<div class="two">
+ <div class="card">
+  <h3>١. محتاج إيه؟</h3>
+  <div class="chips">${SVCS.map(([k,n,d])=>`<button class="chip ${b.svc==k?'on':''}" data-svc="${k}">${n}${d?`<br><small style="font-weight:400">${d}</small>`:''}</button>`).join('')}</div>
+  <h3 style="margin-top:18px">٢. الزيارة لمين؟</h3>
+  <div class="chips">${[['me','ليّا'],['child','لطفلي'],['other','لحد تاني']].map(([k,n])=>`<button class="chip ${b.who==k?'on':''}" data-who="${k}">${n}</button>`).join('')}</div>
+  ${b.who=='child'?`<label for="bkAge">سن الطفل</label><select id="bkAge">${Array.from({length:18},(_,i)=>{const v=i==0?'أقل من سنة':i==1?'سنة':i==2?'سنتين':ar(i)+' سنين';return `<option ${b.age==v?'selected':''}>${v}</option>`}).join('')}</select>`:''}
+  <h3 style="margin-top:18px">٣. اليوم</h3>
+  <div class="chips">${days.map(d=>{const k=ymd(d);return `<button class="chip ${b.date==k?'on':''}" data-day="${k}">${i0(d)?'النهارده':DAYS[d.getDay()]}<br><small style="font-weight:400">${d.getDate()}/${d.getMonth()+1}</small></button>`}).join('')}</div>
+  <h3 style="margin-top:18px">٤. الوقت المناسب</h3>
+  <div class="chips">${PER.map(p=>`<button class="chip ${b.per==p?'on':''}" data-per="${p}">${p}</button>`).join('')}</div>
+  <p class="note" style="margin-top:8px">الكشف بالحجز المسبق فقط، والعيادة بتتصل تأكد الساعة بالظبط.</p>
+ </div>
+ <div class="card">
+  <h3>٥. بياناتك</h3>
+  <form id="bk" novalidate>
+   <label for="bkName">الاسم</label><input id="bkName" required autocomplete="name" value="${esc(b.name)}">
+   <label for="bkPhone">رقم الموبايل</label><input id="bkPhone" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" value="${esc(b.phone)}">
+   <label class="chk"><input type="checkbox" id="bkWa" ${b.wa?'checked':''}> الرقم ده عليه واتساب</label>
+   <label for="bkNote">ملاحظة (اختياري)</label><textarea id="bkNote" rows="2" placeholder="مثلاً: عندي وجع في الضرس اللي ورا">${esc(b.note)}</textarea>
+   <button class="btn pur" id="bkBtn" ${ready?'':'disabled'} style="width:100%;margin-top:14px">ابعت طلب الحجز</button>
+   ${ready?'':'<p class="note" style="margin-top:6px">اختار الخدمة واليوم والوقت الأول.</p>'}
+  </form>
+  <div id="bkMsg"></div>
+  <p class="note" style="margin-top:12px">رقمك بيستخدم بس لتأكيد الميعاد.</p>
+ </div>
+</div>`;
+}
+const i0=d=>ymd(d)==ymd(new Date());
+
+/* ================= DENTAL – LEARN MORE ================= */
+const SERVICES_FULL=[
+ {k:'treat',n:'علاج وحفظ الأسنان',c:'#1f6fe0',s:'نحافظ على سنتك الطبيعية',d:'بنعالج التسوس بدري، ولو وصل للعصب بنعالج السنة ونرمّمها بدل ما نخلعها.',fit:['عندك وجع أو حساسية من السخن والساقع','عندك تسوس أو حشو قديم مكسور','محتاج تنظيف وتلميع وإزالة جير'],v:['كشف وتشخيص','خطة متفق عليها','العلاج بالبنج الموضعي لو محتاج، ونصايح بعده']},
+ {k:'cos',n:'تجميل الأسنان',c:'#e0479e',s:'ابتسامة أفتح وشكل أحلى',d:'تحسين لون وشكل السنان عشان ابتسامتك تبقى في أحسن حالاتها.',fit:['سنانك متلونة من الشاي أو القهوة أو التدخين','عندك كسور صغيرة أو فراغات','عايز ابتسامتك أحلى في مناسبة'],v:['استشارة على الشكل اللي تحبه','تنظيف قبل أي إجراء','التنفيذ على جلسة أو أكتر']},
+ {k:'ortho',n:'التقويم',c:'#2bb39a',s:'سنان مترتبة وعضة مظبوطة',d:'الزحام والاعوجاج بيصعّبوا التنظيف وبيأثروا على العضة.',fit:['عندك زحام أو فراغات أو مشكلة في العضة','طفلك سنانه الدائمة طالعة في غير مكانها'],v:['تقييم','شرح مدة العلاج ونوع الجهاز','متابعة دورية لحد ما السنان تثبت']},
+ {k:'impl',n:'زراعة الأسنان',c:'#e2571c',s:'بديل ثابت للسنة اللي راحت',d:'جذر صناعي بيتزرع وفوقه تاج، فتبقى سنة ثابتة.',fit:['خلعت سنة أو أكتر','الطقم المتحرك مضايقك','عايز حل ثابت بدل الكوبري'],v:['تقييم العضم واللثة','خطة على مراحل بمواعيدها','تركيب التاج بعد الالتئام']},
+ {k:'pros',n:'التركيبات',c:'#c98a00',s:'تركيبات ثابتة ومتحركة ترجّع شكل ووظيفة سنانك',d:'بنعوّض السنان المكسورة أو الناقصة بتركيبات ثابتة زي التيجان (الطرابيش) والكباري، أو متحركة زي الأطقم الكاملة والجزئية، حسب حالتك.',fit:['مش عايز تزرع، أو حالتك ما تسمحش بالزراعة، أو قلقان منها — التركيبات بديل عملي من غير جراحة','سنة متكسرة أو ضعيفة بعد علاج عصب','سنة أو أكتر ناقصين وعايز تعوّضهم','طقمك القديم مش مريح أو محتاج تغيير'],v:['كشف وشرح الاختيارات والتكلفة','تجهيز السنان وأخذ المقاسات','تركيب التركيبة وضبطها ومتابعة']},
+ {k:'surg',n:'جراحة الوجه والفكين',c:'#d63384',s:'جراحات الفم والفكين بتخطيط دقيق',d:'جراحات الفم والفكين من خلع ضروس العقل لحد كسور الفكين وتجهيز العضم للزراعة، وكلها بتبدأ بتقييم بالأشعة قبل أي خطوة.',fit:['ضرس عقل مدفون أو سنة محتاجة خلع جراحي','كسور في الفكين بسبب حادثة','الأكياس الدهنية','رفع الجيب الأنفي عشان تقدر تزرع','ترقيع اللثة أو رفعها'],v:['كشف وأشعة','شرح الخطة والتحضير','الجراحة، ونصايح ومتابعة بعدها']},
+ {k:'kids',n:'أسنان الأطفال',c:'#7b2cbf',s:'أول زيارة = تعارف ولعب',d:'أول زيارة معمولة عشان الطفل يرتاح للدكتور، فبتبدأ بالتعارف واللعب.',fit:['طفلك محتاج أول كشف','عنده تسوس في سنان اللبن','عايز توجيه في العناية بسنانه'],v:['فحص بسيط','شرح للأهل','علاج لو محتاج، ونصايح للبيت']}];
+const AGES=[['من الولادة','امسح لثة البيبي بشاش نضيف بعد الرضعة'],['حوالي سنة','أول زيارة لدكتور الأسنان'],['أقل من ٣ سنين','معجون بفلورايد قد حبة الرز'],['٣ – ٦ سنين','معجون قد حبة البسلة، وانت بتساعده'],['من ٦ سنين','السنان الدائمة بتبدأ تطلع — كشف كل ٦ شهور']];
+const FAQ=[['أحجز إزاي؟','من زرار «احجز» في التطبيق أو على واتساب. العيادة بتستلم طلبك وبتتصل تأكد الساعة بالظبط. الكشف بالحجز المسبق فقط.'],['أول زيارة لطفلي هتبقى عاملة إزاي؟','بتبدأ بالتعارف واللعب عشان يرتاح، وبعدها فحص بسيط وشرح ليكم. لو محتاج علاج بنتفق عليه.'],['أنا بخاف من دكتور الأسنان','طبيعي جدًا. بنشرح كل خطوة قبلها، والبنج الموضعي بيخلي العلاج من غير وجع تقريبًا. قول للدكتور إنك قلقان وهو هيمشي معاك على مهلك.'],['التكلفة كام؟','بتتحدد بعد الكشف حسب حالتك، وبنشرحلك الاختيارات والتكلفة قبل أي خطوة.'],['عندي وجع مفاجئ، أعمل إيه؟','كلّم العيادة أو ابعت واتساب على طول. ولو فيه ورم في الوش مع سخونية، أو صعوبة في البلع أو التنفس، روح الطوارئ فورًا.']];
+
+V['dental-more']=()=>`
+<div class="mhero"><div class="poster">
+  <img src="dental-poster.jpg" alt="عالم الأسنان لكل البيت — محتوى موثوق بلغة بسيطة لكل الأعمار، مع د/ إسلام زغلول القحف">
+  <h1 class="sr">عالم الأسنان لكل البيت</h1>
+  <a class="back" href="#dental">→ رجوع</a>
+  <button class="hs" data-hs="treat" style="left:72.3%;top:44.4%;width:20%;height:12%" aria-label="علاج وتجميل"></button><button class="hs" data-hs="prev" style="left:51.8%;top:44.4%;width:19%;height:12%" aria-label="وقاية وعناية"></button><button class="hs" data-hs="book" style="left:31%;top:44.4%;width:19.3%;height:12%" aria-label="بالحجز المسبق"></button><button class="hs" data-hs="kids" style="left:9%;top:44.4%;width:20.3%;height:12%" aria-label="أطفال"></button><button class="hs" data-hs="surg" style="left:63.7%;top:58%;width:24.2%;height:13.5%" aria-label="جراحة الوجه والفكين"></button><button class="hs" data-hs="follow" style="left:37.9%;top:58%;width:23.8%;height:13.5%" aria-label="متابعة دورية"></button><button class="hs" data-hs="ortho" style="left:11.5%;top:58%;width:24.1%;height:13.5%" aria-label="التقويم"></button><button class="hs" data-hs="fun" style="left:28%;top:73%;width:42%;height:23%" aria-label="ركن المرح مع سنّونة"></button>
+</div></div>
+<div class="wrap">
+  <nav class="jump" aria-label="أقسام">${[['m-svc','الخدمات'],['m-home','لكل البيت'],['m-about','العيادة'],['m-faq','أسئلة'],['m-visit','زورنا']].map(([i,n])=>`<a href="#${i}" data-jump="${i}">${n}</a>`).join('')}</nav>
+
+  <section id="m-svc"><h2>خدماتنا</h2><p class="note">اضغط على أي خدمة تشوف تفاصيلها.</p>
+    <div style="display:grid;gap:12px">${SERVICES_FULL.map((s,i)=>`
+    <details class="card svc" id="svc-${s.k}" style="--c:${s.c}" ${i==0?'open':''}><summary><div class="ic">${ar(i+1)}</div><div><b>${s.n}</b><span>${s.s}</span></div></summary>
+      <p style="margin-top:10px">${s.d}</p>
+      <b>تناسبك لو:</b><ul>${s.fit.map(f=>`<li>${f}</li>`).join('')}</ul>
+      <b>الزيارة بتمشي كده:</b><div class="steps">${s.v.map((x,j)=>`<div><b>خطوة ${ar(j+1)}</b>${x}</div>`).join('')}</div>
+      <button class="btn pur" data-booksvc="${s.k}">احجز ${s.n}</button>
+    </details>`).join('')}</div>
+  </section>
+
+  <section id="m-home"><h2>عالم واحد لكل اللي في البيت</h2>
+    <div class="grid">
+      <div class="aud" style="background:var(--pur)"><h3>للأطفال</h3><p>مغامرات سنّونة، تايمر التفريش، مسابقات، وفيديوهات قصيرة يتفرجوا عليها قبل أول زيارة.</p><button class="btn gold" data-dm="fun" data-go="1">ركن المرح</button></div>
+      <div class="aud" style="background:var(--green)"><h3>للأهالي</h3><p>دليل خطوة بخطوة حسب سن طفلك، ونصايح تحمي سنانه من بدري.</p><a class="btn gold" href="#m-parents" data-jump="m-parents">دليل الأهالي</a></div>
+      <div class="aud" style="background:var(--blue)"><h3>لطلبة طب الأسنان</h3><p>شرح حالات ومعلومات عملية للمذاكرة والتدريب على صفحة عالم الأسنان، وتقدر تبعت سؤالك عن حالة في رسالة.</p><a class="btn gold" href="${CLINIC.fb}">صفحة فيسبوك</a></div>
+    </div>
+  </section>
+
+  <section id="m-parents" class="card"><h2>دليل الأهالي حسب السن</h2>
+    <div class="ages">${AGES.map(([a,t])=>`<div class="age"><b>${a}</b><div>${t}</div></div>`).join('')}</div>
+    <p style="margin-top:14px"><b>وكمان:</b> بلاش ببرونة في السرير، والعصاير والحاجات المسكّرة مع الوجبات بس.</p>
+  </section>
+
+  <section id="m-about"><h2>العيادة</h2>
+    <div class="vals">
+      <div><b>بنشرح قبل ما نبدأ</b>الاختيارات والتكلفة قبل أي خطوة.</div>
+      <div><b>الطفل يرتاح الأول</b>أول زيارة تعارف ولعب.</div>
+      <div><b>دكتور واحد لكل العيلة</b>من سنان اللبن للتقويم والزراعة.</div>
+    </div>
+  </section>
+
+  <section id="m-faq" class="card faq"><h2>أسئلة بتتكرر</h2>
+    ${FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
+  </section>
+
+  <section id="m-visit"><h2>زورنا</h2>
+    <div class="two">
+      <div class="contact">
+        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div style="background:none;padding:0;min-height:0;display:block"><span>العنوان</span>${CLINIC.addr}</div></div>
+        <a href="tel:${CLINIC.tel}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><div style="background:none;padding:0;min-height:0;display:block"><span>تليفون</span><bdi>${CLINIC.phone}</bdi></div></a>
+        <a href="https://wa.me/${CLINIC.wa}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1fa855" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg><div style="background:none;padding:0;min-height:0;display:block"><span>واتساب</span><bdi>${CLINIC.waTxt}</bdi></div></a>
+        <a href="mailto:${CLINIC.mail}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div style="background:none;padding:0;min-height:0;display:block"><span>إيميل</span><bdi style="overflow-wrap:anywhere">${CLINIC.mail}</bdi></div></a>
+        <a href="${CLINIC.fb}"><svg width="26" height="26" viewBox="0 0 24 24" fill="#1f6fe0"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg><div style="background:none;padding:0;min-height:0;display:block"><span>فيسبوك</span>عالم الأسنان</div></a>
+      </div>
+      <div class="cta">
+        <svg width="80" height="74" viewBox="0 0 100 92" class="bob">${tooth('#fff')}${face}</svg>
+        <h2 style="margin-top:8px">جاهز لابتسامة أحلى؟</h2>
+        <p style="opacity:.9">الكشف بالحجز المسبق فقط.</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn gold" data-dm="book" data-go="1">احجز ميعاد</button><a class="btn wa" href="https://wa.me/${CLINIC.wa}">واتساب</a></div>
+      </div>
+    </div>
+  </section>
+</div>`;
+
+/* ================= STORE ================= */
+const SHIP=[['كفر الشيخ',35],['الغربية',50],['الدقهلية',50],['البحيرة',50],['المنوفية',55],['القليوبية',55],['الشرقية',55],['دمياط',55],['القاهرة',60],['الجيزة',60],['الإسكندرية',60],['بورسعيد',65],['الإسماعيلية',65],['السويس',65],['الفيوم',70],['بني سويف',70],['المنيا',75],['أسيوط',75],['سوهاج',80],['قنا',80],['الأقصر',85],['أسوان',85],['مطروح',85],['البحر الأحمر',90],['الوادي الجديد',90],['شمال سيناء',90],['جنوب سيناء',90]];
+const CAT={
+ dental:{title:'متجر عالم الأسنان',color:'var(--pur)',tint:'#f1e6fc',cats:[['all','الكل'],['ortho','للتقويم'],['kids','للأطفال'],['brush','فرش'],['paste','معجون وغسول'],['clean','بين السنان']],
+  items:[
+   {id:'d14',n:'شمع تقويم',sub:'بيريّح من احتكاك السلك والبراكتس',art:'wax',cat:['ortho'],base:45,tag:'للتقويم',pts:['حتة صغيرة على البراكتس اللي بيجرح','آمن ومريح','علبة صغيرة تتشال في الشنطة']},
+   {id:'d15',n:'فرشاة تقويم',sub:'شعر على شكل V بينضف حوالين البراكتس',art:'obrush',cat:['ortho','brush'],base:55,tag:'للتقويم',pts:['شكل V بيوصل فوق وتحت السلك','شعر ناعم على اللثة','غيّرها كل ٣ شهور']},
+   {id:'d16',n:'خيط أسنان للتقويم',sub:'بطرف ناشف يعدّي تحت السلك',art:'floss',cat:['ortho','clean'],base:110,pts:['بيعدّي تحت السلك بسهولة','مرة في اليوم','علبة تكفي شهور']},
+   {id:'d10',n:'فرش بين الأسنان ×٦',sub:'للمسافات الواسعة والتقويم',art:'ibrush',cat:['ortho','clean'],base:95,pts:['مثالية للتقويم والكباري','مقاسات مختلفة','بتتغسل وتتستخدم كذا مرة']},
+   {id:'d6',n:'فرش يدوية ناعمة ×٣',sub:'للكبار، شعر ناعم يحمي اللثة',art:'brush3',cat:['brush'],base:120,pts:['٣ فرش = حوالي سنة لو بتغير كل ٣ – ٤ شهور','ناعمة على اللثة الحساسة','رأس مدبب بيوصل للضروس اللي ورا']},
+   {id:'d3',n:'فرشاة أطفال يدوية',sub:'شعر ناعم ومسكة كبيرة سهلة',art:'brushK',cat:['kids','brush'],base:45,age:'من ٢ سنة',pts:['شعيرات ناعمة على اللثة','مسكة عريضة لإيد الطفل','غيّرها كل ٣ لـ ٤ شهور']},
+   {id:'d4',n:'معجون أطفال بالفلورايد',sub:'طعم فواكه، للأطفال',art:'pasteK',cat:['kids','paste'],base:70,age:'٣ – ٦ سنين',pts:['فيه فلورايد بيقوي المينا','الكمية: قد حبة البسلة','تحت إشراف الأهل']},
+   {id:'d2',n:'فرشاة كهربائية للأطفال',sub:'بالبطارية، شعيرات ناعمة جدًا',art:'ebrushK',cat:['kids','brush'],base:420,age:'من ٣ سنين',pts:['رأس صغير مناسب لبُق الطفل','بتخلي التفريش لعبة ممتعة','البطارية بتتغير بسهولة']},
+   {id:'d7',n:'معجون لحساسية الأسنان',sub:'بيخفف النغزة مع الساقع والسخن',art:'paste',cat:['paste'],base:110,pts:['استخدمه مرتين في اليوم','النتيجة بتبان مع الاستمرار','لو الحساسية مستمرة اكشف']},
+   {id:'d8',n:'غسول فم بالفلورايد',sub:'٥٠٠ مل، من غير كحول',art:'wash',cat:['paste'],base:140,pts:['حماية زيادة من التسوس','نفَس منعش','مش بديل عن الفرشة والخيط']},
+   {id:'d9',n:'خيط أسنان ٥٠ متر',sub:'مشمّع، سهل يعدّي بين السنان',art:'floss',cat:['clean'],base:85,pts:['مرة واحدة في اليوم','بينضف المكان اللي الفرشة مش بتوصله','العلبة تكفي شهور']},
+   {id:'d11',n:'منظف لسان',sub:'بيشيل الطبقة اللي على اللسان',art:'tongue',cat:['clean'],base:40,pts:['بيقلل ريحة الفم','استخدمه بعد التفريش','بيتغسل بسهولة']},
+   {id:'d13',n:'حافظة فرشاة للسفر',sub:'بتحمي الفرشة وبتهوّيها',art:'case',cat:['brush','kids'],base:35,pts:['فيها فتحات تهوية','مناسبة للشنطة والمدرسة','بتتغسل']}
+  ]},
+ edu:{title:'متجر عالم التعليم',color:'var(--blue)',tint:'#e3eeff',cats:[['all','الكل'],['study','للمذاكرة'],['bag','شنط'],['write','كشاكيل وأقلام'],['art','رسم وألوان'],['tools','أدوات'],['food','أكل ومية']],
+  items:[
+   {id:'b1',n:'كتاب التلوين التعليمي',sub:'رسومات تلوين بتعلّم الطفل وهو بيلعب',brand:1,price:100,img:['shop/edu/b1.jpg','shop/edu/i1.jpg'],cat:['brand'],pts:['من منتجات عالم التعليم الأصلية','بتصميم أبطال عالم التعليم','١٠٠ جنيه للقطعة']},
+   {id:'b2',n:'دفتر الأنشطة والتدريبات',sub:'متاهات وتوصيل نقط وتمارين حساب',brand:1,price:100,img:['shop/edu/b2.jpg','shop/edu/i2.jpg'],cat:['brand'],pts:['من منتجات عالم التعليم الأصلية','بتصميم أبطال عالم التعليم','١٠٠ جنيه للقطعة']},
+   {id:'b3',n:'منظم المذاكرة الأسبوعي',sub:'بلانر دراسي تنظّم فيه مذاكرة الأسبوع',brand:1,price:100,img:['shop/edu/b3.jpg','shop/edu/i3.jpg'],cat:['brand'],pts:['من منتجات عالم التعليم الأصلية','بتصميم أبطال عالم التعليم','١٠٠ جنيه للقطعة']},
+   {id:'b4',n:'كشكول عالم التعليم',sub:'كشكول دراسي بغلاف أبطال عالم التعليم',brand:1,price:100,img:['shop/edu/b4.jpg','shop/edu/i4.jpg'],cat:['brand'],pts:['من منتجات عالم التعليم الأصلية','بتصميم أبطال عالم التعليم','١٠٠ جنيه للقطعة']},
+   {id:'b5',n:'دفتر سطور (مذكرة)',sub:'دفتر مسطّر للملاحظات والواجب',brand:1,price:100,img:['shop/edu/b5.jpg','shop/edu/i5.jpg'],cat:['brand'],pts:['من منتجات عالم التعليم الأصلية','بتصميم أبطال عالم التعليم','١٠٠ جنيه للقطعة']},
+   {id:'b6',n:'دفتر الرسم والتلوين',sub:'كراسة رسم بورق مناسب للألوان',brand:1,price:100,img:['shop/edu/b6.jpg','shop/edu/i6.jpg'],cat:['brand'],pts:['من منتجات عالم التعليم الأصلية','بتصميم أبطال عالم التعليم','١٠٠ جنيه للقطعة']},
+   {id:'b7',n:'بطاقات تعليمية (فلاش كارد)',sub:'حروف وكلمات وأرقام بالصور',brand:1,price:100,img:['shop/edu/b7.jpg','shop/edu/i7.jpg'],cat:['brand'],pts:['من منتجات عالم التعليم الأصلية','بتصميم أبطال عالم التعليم','١٠٠ جنيه للقطعة']},
+   {id:'b8',n:'دفتر أوراق عمل تعليمية',sub:'أوراق عمل للتدريب على اللي اتعلمه',brand:1,price:100,img:['shop/edu/b8.jpg','shop/edu/i8.jpg'],cat:['brand'],pts:['من منتجات عالم التعليم الأصلية','بتصميم أبطال عالم التعليم','١٠٠ جنيه للقطعة']},
+   {id:'b9',n:'مقلمة عالم التعليم',sub:'مقلمة بسوستة بتصميم أبطال عالم التعليم',brand:1,price:100,img:['shop/edu/b9.jpg','shop/edu/i9.jpg'],cat:['brand'],pts:['من منتجات عالم التعليم الأصلية','بتصميم أبطال عالم التعليم','١٠٠ جنيه للقطعة']},
+   {id:'b10',n:'كوب عالم التعليم',sub:'كوب بتصميم أبطال عالم التعليم',brand:1,price:100,img:['shop/edu/b10.jpg','shop/edu/i10.jpg'],cat:['brand'],pts:['من منتجات عالم التعليم الأصلية','بتصميم أبطال عالم التعليم','١٠٠ جنيه للقطعة']},
+   {id:'e1',n:'طقم أولى ابتدائي',sub:'شنطة + مقلمة + كشاكيل + ألوان + أقلام',art:'set',cat:['bag','write'],base:650,tag:'وفّر وقتك',pts:['كل اللي الطالب الجديد محتاجه في طلب واحد','مقاسات مناسبة للسن','ألوان ولاد وبنات']},
+   {id:'e2',n:'شنطة ظهر ١٦ بوصة',sub:'مقاومة للمية بضهر مبطّن',art:'bag',cat:['bag'],base:380,tag:'الأكثر طلبًا',pts:['ضهر مبطّن مريح','جيب جانبي للزمزمية','سوستة قوية']},
+   {id:'e3',n:'كشاكيل ٦٠ ورقة ×١٠',sub:'مسطّر، جلاد متين',art:'notebook',cat:['write'],base:180,pts:['ورق تقيل ما بيشفّش','١٠ كشاكيل لكل المواد','جلاد بيستحمل الترم']},
+   {id:'e4',n:'أقلام رصاص ×١٢',sub:'HB، سن متين',art:'pencils',cat:['write'],base:50,pts:['مناسبة للكتابة والرسم','بتتبري بسهولة','علبة بتتقفل']},
+   {id:'e5',n:'مقلمة بسوستتين',sub:'دورين، مساحة واسعة',art:'pcase',cat:['tools'],base:90,pts:['دورين للأقلام والأدوات','خامة بتتمسح','سوستة قوية']},
+   {id:'e6',n:'طقم أدوات هندسية',sub:'مسطرة + منقلة + مثلثين + برجل',art:'geo',cat:['tools'],base:60,pts:['أساسي من رابعة ابتدائي','علبة تحفظ الأدوات','مسطرة ٣٠ سم']},
+   {id:'e7',n:'ألوان خشب ٢٤ لون',sub:'ألوان زاهية وسن ناعم',art:'colors',cat:['art'],base:95,pts:['٢٤ لون في علبة واحدة','سن ناعم ما بيتكسرش بسهولة','مناسبة لكل الأعمار']},
+   {id:'e8',n:'ألوان مائية + فرشاة',sub:'١٢ لون',art:'paint',cat:['art'],base:75,pts:['١٢ لون أساسي','فرشاة معاها','مناسبة لحصص الرسم']},
+   {id:'e9',n:'آلة حاسبة علمية',sub:'للإعدادي والثانوي',art:'calc',cat:['tools'],base:320,pts:['دوال علمية كاملة','شاشة واضحة','غطا بيحميها']},
+   {id:'e10',n:'لانش بوكس مقسّم',sub:'٣ أقسام، بيتقفل كويس',art:'lunch',cat:['food'],base:120,pts:['٣ أقسام للساندوتش والفاكهة','ما بيسرّبش','بيتغسل بسهولة']},
+   {id:'e11',n:'زمزمية حافظة للحرارة',sub:'٥٠٠ مل، ستانلس',art:'bottle',cat:['food'],base:190,pts:['بتحافظ على الساقع لساعات','ما بتسرّبش في الشنطة','ستانلس آمن']},
+   {id:'e13',n:'أقلام هايلايتر ×٦',sub:'ألوان فسفوري لتعليم المهم في الملخص',art:'hl',cat:['study','write'],base:60,tag:'موسم الامتحانات',pts:['علّم التعريفات بلون والأمثلة بلون','سن مشطوف رفيع وعريض','ما بيبهتش على الورق']},
+   {id:'e14',n:'ستيكي نوتس ملوّنة',sub:'٥ ألوان × ١٠٠ ورقة',art:'sticky',cat:['study'],base:45,pts:['اكتب القوانين والكلمات الصعبة وعلّقها قدامك','بتلزق وتتشال من غير ما تبوّظ الكتاب','مناسبة لعمل بطاقات ثبّت بإيدك']},
+   {id:'e15',n:'سبورة صغيرة + قلم',sub:'بتتمسح، مقاس A4',art:'board',cat:['study','tools'],base:120,pts:['حل المسائل وارسم الخريطة الذهنية وامسح','بتوفّر ورق التسويد','قلم وممسحة معاها']},
+   {id:'e12',n:'جلاد كتب ×١٠',sub:'شفاف بلاستيك',art:'cover',cat:['write'],base:40,pts:['بيحمي الكتب طول السنة','مقاس الكتاب المدرسي','سهل التركيب']}
+  ]}
+};
+const SS={dental:{cat:'all',q:'',sort:'pop'},edu:{cat:'all',q:'',sort:'pop'}};
+let CART={dental:{},edu:{}};
+try{const c=JSON.parse(localStorage.getItem('kk_cart')||'null');if(c&&c.dental&&c.edu)CART=c}catch(e){}
+for(const id in CART.dental)if(!CAT.dental.items.some(x=>x.id==id))delete CART.dental[id];
+for(const id in CART.edu){const x=CAT.edu.items.find(y=>y.id==id);if(!x||!x.brand)delete CART.edu[id]}
+const saveCart=()=>{try{localStorage.setItem('kk_cart',JSON.stringify(CART))}catch(e){}};
+const egp=n=>ar(n.toLocaleString('en-US'))+' ج.م';
+const item=(k,id)=>CAT[k].items.find(x=>x.id==id);
+const cartCount=k=>Object.values(CART[k]).reduce((a,b)=>a+b,0);
+const pp=p=>p.price??sell(p.base);
+const vis=(p,sz)=>p.img?`<img src="${p.img[0]}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain;border-radius:inherit">`:art(p.art,sz);
+const cartSub=k=>Object.entries(CART[k]).reduce((a,[id,q])=>a+pp(item(k,id))*q,0);
+
+/* product art */
+function art(t,s=110){
+ const W=(b)=>`<svg viewBox="0 0 120 120" width="${s}" height="${s}" aria-hidden="true"><ellipse cx="60" cy="108" rx="38" ry="5" fill="#0000001a"/>${b}</svg>`;
+ const brush=(x,y,r,c,c2,head='#fff')=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-5" y="0" width="10" height="70" rx="5" fill="${c}"/><rect x="-5" y="0" width="4" height="70" rx="2" fill="${c2}"/><rect x="-6" y="-26" width="12" height="28" rx="4" fill="${head}"/>${[0,1,2,3].map(i=>`<rect x="-6" y="${-24+i*6}" width="12" height="3" fill="#cfe3ec"/>`).join('')}</g>`;
+ const tube=(x,y,c,lbl,r=-20)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-14 -38h28l-4 64h-20z" fill="#fff"/><path d="M-14 -38h28l-1 14h-26z" fill="${c}"/><rect x="-9" y="26" width="18" height="12" rx="3" fill="${c}"/><rect x="-8" y="-12" width="16" height="22" rx="4" fill="${c}" opacity=".85"/><text y="4" font-size="9" text-anchor="middle" fill="#fff" font-family="Cairo">${lbl}</text></g>`;
+ const A={
+  kit:`<rect x="16" y="40" width="88" height="60" rx="12" fill="#7b2cbf"/><rect x="16" y="40" width="88" height="14" rx="7" fill="#9b4fe0"/>${brush(40,30,-8,'#ffd54a','#f6b800')}${tube(76,58,'#2bb39a','kids',10)}<rect x="52" y="70" width="18" height="26" rx="4" fill="#fff"/><path d="M55 74h12l-6 9 6 9h-12l6-9z" fill="#ffd54a"/><g transform="translate(88 18) scale(.22)"><path d="M30 8c-11 0-18 8-18 18 0 13 7 19 9 30 2 12 4 26 13 26s8-16 16-16 7 16 16 16 11-14 13-26c2-11 9-17 9-30C88 16 81 8 70 8c-9 0-12 4-20 4S39 8 30 8z" fill="#fff"/></g>`,
+  ebrushK:`<rect x="48" y="40" width="24" height="64" rx="12" fill="#ff8fb0"/><rect x="48" y="40" width="9" height="64" rx="4.5" fill="#ffb3c9"/><circle cx="60" cy="70" r="6" fill="#fff"/><rect x="54" y="12" width="12" height="32" rx="5" fill="#fff"/>${[0,1,2].map(i=>`<rect x="53" y="${14+i*6}" width="14" height="3" fill="#ffd54a"/>`).join('')}<circle cx="60" cy="90" r="3" fill="#fff"/>`,
+  ebrush:`<rect x="48" y="40" width="24" height="64" rx="12" fill="#1f2b3a"/><rect x="48" y="40" width="9" height="64" rx="4.5" fill="#3a4d63"/><circle cx="60" cy="68" r="6" fill="#2bb39a"/><rect x="55" y="8" width="10" height="36" rx="5" fill="#fff"/><circle cx="60" cy="16" r="8" fill="#fff"/><circle cx="60" cy="16" r="5" fill="#8fd3ff"/>`,
+  brushK:`${brush(48,28,-12,'#ffd54a','#f6b800')}${brush(72,30,12,'#8fd3ff','#5fb8f0')}`,
+  brush3:`${brush(38,30,-14,'#7b2cbf','#9b4fe0')}${brush(60,26,0,'#2bb39a','#5fd6bf')}${brush(82,30,14,'#1f6fe0','#5f9bf0')}`,
+  pasteK:`${tube(60,62,'#ff8fb0','kids',-12)}<circle cx="90" cy="30" r="8" fill="#ffd54a"/><circle cx="28" cy="40" r="5" fill="#2bb39a"/>`,
+  paste:`${tube(60,62,'#1f6fe0','sensi',-12)}`,
+  wash:`<path d="M42 30h36v8c8 4 10 10 10 18v40a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8V56c0-8 2-14 10-18z" fill="#2bb39a"/><path d="M40 60h40v30H40z" fill="#fff" opacity=".9"/><rect x="44" y="16" width="32" height="16" rx="4" fill="#fff"/><text x="60" y="80" font-size="11" text-anchor="middle" fill="#0c5a2a" font-family="Cairo">غسول</text><path d="M36 50c4-6 8-8 14-9" stroke="#ffffff88" stroke-width="4" fill="none"/>`,
+  floss:`<rect x="30" y="44" width="60" height="50" rx="22" fill="#e8f4f9"/><rect x="30" y="44" width="60" height="20" rx="10" fill="#fff"/><circle cx="60" cy="74" r="12" fill="#2bb39a"/><path d="M60 44 C 70 20 90 26 100 14" stroke="#7b2cbf" stroke-width="2.5" fill="none"/>`,
+  ibrush:`${[0,1,2].map(i=>`<g transform="translate(${38+i*22} 30) rotate(${i*8-8})"><rect x="-4" y="24" width="8" height="50" rx="4" fill="${['#7b2cbf','#2bb39a','#1f6fe0'][i]}"/><rect x="-1" y="0" width="2" height="26" fill="#9db6c3"/>${[0,1,2,3,4].map(j=>`<rect x="-6" y="${2+j*4}" width="12" height="2" fill="#fff" stroke="#cfe3ec" stroke-width=".5"/>`).join('')}</g>`).join('')}`,
+  tongue:`<path d="M60 18c-22 0-32 14-32 26 0 8 6 12 10 12h44c4 0 10-4 10-12 0-12-10-26-32-26z" fill="none" stroke="#2bb39a" stroke-width="7"/><rect x="55" y="54" width="10" height="50" rx="5" fill="#2bb39a"/>`,
+  flosser:`<rect x="30" y="56" width="44" height="46" rx="10" fill="#e8f4f9"/><rect x="30" y="56" width="44" height="18" rx="9" fill="#8fd3ff" opacity=".7"/><rect x="70" y="36" width="18" height="66" rx="9" fill="#fff" stroke="#cfe3ec" stroke-width="2"/><rect x="77" y="10" width="4" height="30" rx="2" fill="#1f6fe0"/><circle cx="79" cy="60" r="4" fill="#2bb39a"/><path d="M79 8 q6 -6 10 -2" stroke="#8fd3ff" stroke-width="3" fill="none"/>`,
+  wax:`<rect x="26" y="48" width="68" height="44" rx="10" fill="#e8f4f9" stroke="#cfe3ec" stroke-width="2"/><rect x="26" y="48" width="68" height="14" rx="7" fill="#7b2cbf"/>${[0,1,2,3,4].map(i=>`<rect x="${34+i*11}" y="68" width="8" height="18" rx="4" fill="#fff" stroke="#e0d0f5"/>`).join('')}`,
+  obrush:`${brush(60,30,0,'#7b2cbf','#9b4fe0')}<path d="M54 6 l6 10 6-10" stroke="#ffd54a" stroke-width="3" fill="none"/>`,
+  hl:`${['#ffe14a','#7cf08a','#ff8fd1','#7fd8ff','#ffb35c','#c9a7ff'].map((c,i)=>`<g transform="translate(${26+i*14} 24) rotate(${i%2?4:-4})"><rect x="-5" y="14" width="11" height="62" rx="3" fill="${c}"/><rect x="-5" y="2" width="11" height="14" rx="2" fill="#333" opacity=".25"/><path d="M-3 2l3-6 4 6z" fill="${c}"/></g>`).join('')}`,
+  sticky:`${['#ffe14a','#ff8fd1','#7fd8ff'].map((c,i)=>`<rect x="${26+i*10}" y="${28+i*10}" width="52" height="52" rx="3" fill="${c}" transform="rotate(${i*6-6} 60 60)"/>`).join('')}<path d="M50 68h28M50 76h20" stroke="#0004" stroke-width="3" stroke-linecap="round"/>`,
+  board:`<rect x="16" y="24" width="88" height="64" rx="6" fill="#fff" stroke="#9db6c3" stroke-width="4"/><path d="M30 44q14-12 28 0t28 0" stroke="#1f6fe0" stroke-width="3" fill="none"/><path d="M30 64h36" stroke="#ff5a5f" stroke-width="3"/><rect x="70" y="92" width="34" height="8" rx="4" fill="#1f2b3a" transform="rotate(-12 87 96)"/>`,
+  case:`<rect x="26" y="40" width="68" height="28" rx="14" fill="#ffd54a"/><rect x="26" y="40" width="68" height="10" rx="5" fill="#ffe98f"/>${[0,1,2,3].map(i=>`<circle cx="${44+i*10}" cy="56" r="2.5" fill="#c98a00"/>`).join('')}`,
+  set:`<rect x="20" y="30" width="56" height="70" rx="14" fill="#1f6fe0"/><rect x="28" y="56" width="40" height="30" rx="8" fill="#5f9bf0"/><path d="M34 30q14-18 28 0" stroke="#174fa6" stroke-width="6" fill="none"/><rect x="72" y="60" width="30" height="40" rx="3" fill="#ffd54a"/><rect x="78" y="50" width="6" height="50" rx="2" fill="#ff5a5f" transform="rotate(10 81 75)"/><rect x="88" y="50" width="6" height="50" rx="2" fill="#2bb39a" transform="rotate(-6 91 75)"/>`,
+  bag:`<path d="M38 34q22-24 44 0" stroke="#174fa6" stroke-width="7" fill="none"/><rect x="28" y="32" width="64" height="72" rx="16" fill="#1f6fe0"/><rect x="38" y="62" width="44" height="30" rx="8" fill="#5f9bf0"/><rect x="38" y="62" width="44" height="6" rx="3" fill="#174fa6"/><rect x="28" y="32" width="64" height="16" rx="8" fill="#3d82ea"/>`,
+  notebook:`${[0,1,2].map(i=>`<rect x="${30+i*6}" y="${22+i*6}" width="54" height="72" rx="5" fill="${['#2bb39a','#ffd54a','#1f6fe0'][i]}"/>`).join('')}<rect x="50" y="48" width="30" height="16" rx="3" fill="#fff"/>${[0,1,2,3,4,5].map(j=>`<circle cx="45" cy="${44+j*10}" r="2" fill="#fff"/>`).join('')}`,
+  pencils:`${[0,1,2,3,4].map(i=>`<g transform="translate(${36+i*12} 24)"><rect x="-4" y="10" width="8" height="64" fill="#ffd54a"/><path d="M-4 10l4-10 4 10z" fill="#f3d2a2"/><path d="M-1.4 3l1.4-3 1.4 3z" fill="#333"/><rect x="-4" y="70" width="8" height="8" fill="#ff8fb0"/></g>`).join('')}`,
+  pcase:`<rect x="18" y="44" width="84" height="40" rx="18" fill="#7b2cbf"/><path d="M26 64h68" stroke="#ffd54a" stroke-width="3" stroke-dasharray="4 3"/><rect x="18" y="44" width="84" height="14" rx="7" fill="#9b4fe0"/><circle cx="96" cy="64" r="4" fill="#ffd54a"/>`,
+  geo:`<path d="M24 92 L84 92 L24 32z" fill="#8fd3ff" opacity=".85"/><path d="M34 82 L60 82 L34 56z" fill="#e8f4f9"/><path d="M58 92 a30 30 0 0 1 60 0z" fill="#ffd54a" opacity=".9" transform="translate(-14 0)"/><rect x="20" y="98" width="84" height="8" rx="2" fill="#2bb39a"/>`,
+  colors:`${['#ff5a5f','#ffd54a','#2bb39a','#1f6fe0','#7b2cbf','#ff8fb0'].map((c,i)=>`<g transform="translate(${30+i*12} 20)"><rect x="-4" y="12" width="9" height="70" fill="${c}"/><path d="M-4 12l4.5-12 4.5 12z" fill="#f3d2a2"/><path d="M-1.5 4l2-4 2 4z" fill="${c}"/></g>`).join('')}`,
+  paint:`<rect x="16" y="46" width="88" height="40" rx="8" fill="#fff" stroke="#cfe3ec" stroke-width="2"/>${['#ff5a5f','#ffd54a','#2bb39a','#1f6fe0','#7b2cbf','#ff8fb0'].map((c,i)=>`<ellipse cx="${28+i*13}" cy="66" rx="5" ry="7" fill="${c}"/>`).join('')}<g transform="rotate(-30 60 40)"><rect x="56" y="10" width="6" height="46" rx="3" fill="#c98a00"/><path d="M56 56h6l-3 10z" fill="#333"/></g>`,
+  calc:`<rect x="34" y="16" width="52" height="88" rx="8" fill="#1f2b3a"/><rect x="40" y="24" width="40" height="18" rx="3" fill="#cfe8d4"/><text x="76" y="38" font-size="11" text-anchor="end" fill="#1f2b3a" font-family="monospace">3.14</text>${Array.from({length:12},(_,i)=>`<rect x="${41+(i%3)*14}" y="${50+Math.floor(i/3)*12}" width="10" height="8" rx="2" fill="${i%3==2?'#ffd54a':'#5c6f85'}"/>`).join('')}`,
+  lunch:`<rect x="18" y="44" width="84" height="54" rx="14" fill="#2bb39a"/><rect x="24" y="50" width="38" height="42" rx="8" fill="#e0f5e6"/><rect x="66" y="50" width="30" height="19" rx="6" fill="#e0f5e6"/><rect x="66" y="73" width="30" height="19" rx="6" fill="#e0f5e6"/><circle cx="81" cy="60" r="6" fill="#ff5a5f"/><rect x="30" y="60" width="26" height="14" rx="6" fill="#f3d2a2"/>`,
+  bottle:`<rect x="44" y="30" width="32" height="74" rx="12" fill="#1f6fe0"/><rect x="44" y="30" width="11" height="74" rx="5" fill="#5f9bf0"/><rect x="48" y="14" width="24" height="18" rx="5" fill="#1f2b3a"/><rect x="50" y="60" width="20" height="20" rx="4" fill="#fff" opacity=".85"/>`,
+  cover:`<rect x="26" y="26" width="60" height="76" rx="4" fill="#ffd54a"/><rect x="34" y="18" width="60" height="76" rx="4" fill="#8fd3ff" opacity=".55" stroke="#fff" stroke-width="2"/><path d="M40 26l46 56" stroke="#fff" stroke-width="3" opacity=".7"/>`
+ };
+ return W(A[t]||'');
+}
+
+function shop(k,embed){
+ const C=CAT[k],S=SS[k];
+ return `<div class="store" data-store="${k}" style="--sc:${C.color};--st:${C.tint}">
+ ${embed?'':`<div class="sban"><div><b>${C.title}</b><span>منتجات مختارة بعناية · توصيل لحد باب البيت</span></div>
+  <ul><li>${ico('cash')}الدفع عند الاستلام</li><li>${ico('truck')}توصيل لكل المحافظات</li><li>${ico('phone')}بنأكد طلبك بالتليفون</li></ul></div>`}
+ ${k=='edu'?`<div class="fhead"><b>عروض عالم التعليم</b><span>منتجات بنجهّزها مخصوص — احجز واحنا نكلمك نأكد السعر</span></div><div class="ogrid eoff">${OFFERS.filter(o=>o.store=='edu').map(offerCard).join('')}</div><div style="height:18px"></div>`:''}
+ ${CAT[k].items.some(p=>p.brand)?`<div class="fhead"><b>منتجات ${CAT[k].title.replace('متجر ','')} الأصلية</b><span>بتصميمات أبطالنا — ١٠٠ جنيه للقطعة</span></div><div id="sfeat-${k}">${feat(k)}</div><div class="fhead sub"><b>مستلزمات تانية</b><span>${k=='edu'?'تحت التجهيز':'منتجات مختارة تكمّل بيها'}</span></div>`:''}
+ ${k=='edu'?`<div class="card soonbox" style="padding:26px 18px"><svg viewBox="0 0 260 120" aria-hidden="true" style="width:min(200px,60%)"><rect x="40" y="30" width="80" height="80" rx="14" fill="#1f6fe0"/><path d="M60 30q20-26 40 0" stroke="#174fa6" stroke-width="8" fill="none"/><rect x="135" y="44" width="34" height="66" rx="4" fill="#ffd54a"/><rect x="176" y="40" width="34" height="70" rx="4" fill="#2bb39a"/></svg><h3 style="margin-top:8px">قريبًا</h3><p class="note" style="max-width:30em;margin:0 auto">بنتفق مع الموردين على مستلزمات مدرسية تانية، وهتنزل هنا قريب.</p></div>`:`
+ <div class="sbar"><label class="ssearch">${ico('search')}<input id="sq-${k}" type="search" placeholder="دوّر على منتج…" value="${esc(S.q)}" aria-label="بحث في المنتجات"></label>
+  <select id="ss-${k}" aria-label="ترتيب">${[['pop','الأكثر طلبًا'],['low','السعر: الأقل'],['high','السعر: الأعلى']].map(([v,n])=>`<option value="${v}" ${S.sort==v?'selected':''}>${n}</option>`).join('')}</select></div>
+ <div class="scats">${C.cats.map(([v,n])=>`<button class="scat ${S.cat==v?'on':''}" data-scat="${k}:${v}">${n}</button>`).join('')}</div>
+ <div id="sgrid-${k}">${grid(k)}</div>
+ <p class="note" style="margin-top:14px">الأسعار والمنتجات دي نموذج للعرض لحد ما يتم الاتفاق مع الموردين، والشحن بيتحسب حسب المحافظة.</p>`}
+ </div>`;
+}
+function feat(k){const B=CAT[k].items.filter(p=>p.brand);if(!B.length)return '';return `<div class="sgrid">${B.map(p=>card(k,p)).join('')}</div>`}
+function card(k,p){const q=CART[k][p.id]||0;return `
+  <article class="pcard">
+   <button class="pimg${p.img?' ph':''}" data-sview="${k}:${p.id}" aria-label="تفاصيل ${p.n}">${vis(p)}${p.tag?`<span class="ptag">${p.tag}</span>`:''}${p.age?`<span class="page">${p.age}</span>`:''}</button>
+   <button class="pname" data-sview="${k}:${p.id}"><b>${p.n}</b><span>${p.sub}</span></button>
+   <div class="pfoot"><span class="pprice">${egp(pp(p))}</span>${qtyCtl(k,p.id,q)}</div>
+  </article>`}
+function grid(k){
+ const C=CAT[k],S=SS[k],q=S.q.trim();
+ let L=C.items.filter(p=>!p.brand&&(S.cat=='all'||p.cat.includes(S.cat))&&(!q||(p.n+p.sub).includes(q)));
+ if(S.sort=='low')L=[...L].sort((a,b)=>a.base-b.base);else if(S.sort=='high')L=[...L].sort((a,b)=>b.base-a.base);
+ if(!L.length)return `<div class="sempty">مفيش منتجات بالاسم ده — جرّب كلمة تانية.</div>`;
+ return `<div class="sgrid">${L.map(p=>{const q=CART[k][p.id]||0;return `
+  <article class="pcard">
+   <button class="pimg" data-sview="${k}:${p.id}" aria-label="تفاصيل ${p.n}">${vis(p)}${p.tag?`<span class="ptag">${p.tag}</span>`:''}${p.age?`<span class="page">${p.age}</span>`:''}</button>
+   <button class="pname" data-sview="${k}:${p.id}"><b>${p.n}</b><span>${p.sub}</span></button>
+   <div class="pfoot"><span class="pprice">${egp(pp(p))}</span>${qtyCtl(k,p.id,q)}</div>
+  </article>`}).join('')}</div>`;
+}
+const qtyCtl=(k,id,q,big)=>q?`<div class="qty${big?' big':''}"><button data-sq="${k}:${id}:1" aria-label="زوّد">+</button><b>${ar(q)}</b><button data-sq="${k}:${id}:-1" aria-label="قلّل">${q==1?ico('trash'):'−'}</button></div>`:`<button class="padd${big?' big':''}" data-sq="${k}:${id}:1">${ico('cart')}${big?'ضيف للسلة':'ضيف'}</button>`;
+function ico(n){const P={cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',truck:'<path d="M1 6h13v10H1zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',phone:'<path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',cart:'<path d="M3 4h2l2 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'};return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`}
+
+function refreshStore(k){const g=document.getElementById('sgrid-'+k);if(g)g.innerHTML=grid(k);const f=document.getElementById('sfeat-'+k);if(f)f.innerHTML=feat(k);cartBar();
+ if($('#dlg').open&&$('#dlg').dataset.v){const[v,kk,id]=$('#dlg').dataset.v.split(':');if(v=='p')$('#pq').innerHTML=qtyCtl(kk,id,CART[kk][id]||0,1);if(v=='c')openCart(kk,true)}}
+function curStore(){return document.querySelector('.store[data-store]')?.dataset.store}
+function cartBar(){
+ let bar=$('#cbar');const k=curStore();
+ if(!k||!cartCount(k)){if(bar)bar.hidden=true;return}
+ if(!bar){document.body.insertAdjacentHTML('beforeend','<button id="cbar"></button>');bar=$('#cbar')}
+ bar.hidden=false;bar.dataset.k=k;bar.style.setProperty('--sc',CAT[k].color);
+ bar.innerHTML=`<span class="cb-n">${ar(cartCount(k))}</span><span>${ico('cart')} السلة</span><b>${egp(cartSub(k))}</b><span class="cb-go">إتمام الطلب ←</span>`;
+}
+function openProduct(k,id){
+ const p=item(k,id),d=$('#dlg');d.dataset.v='p:'+k+':'+id;
+ $('#dlgIn').innerHTML=`<div class="pd" style="--sc:${CAT[k].color};--st:${CAT[k].tint}">
+  <div class="pdimg">${p.img?`<div class="pdgal">${p.img.map(u=>`<img src="${u}" alt="">`).join('')}</div>`:art(p.art,190)}</div>
+  ${p.tag?`<span class="ptag" style="position:static;display:inline-block;margin-bottom:6px">${p.tag}</span>`:''}
+  <h3 style="font-size:22px">${p.n}</h3><p class="note" style="font-size:15px">${p.sub}${p.age?' · '+p.age:''}</p>
+  <ul class="pdpts">${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <div class="pdfoot"><span class="pprice" style="font-size:24px">${egp(pp(p))}</span><div id="pq">${qtyCtl(k,id,CART[k][id]||0,1)}</div></div>
+  <button class="btn ghost" id="cls" style="width:100%;margin-top:10px">رجوع للمتجر</button></div>`;
+ dlgOpen();
+}
+function openCart(k,keep){
+ const d=$('#dlg'),ids=Object.keys(CART[k]);d.dataset.v='c:'+k;
+ if(!ids.length){$('#dlgIn').innerHTML=`<div class="sempty">السلة فاضية.</div><button class="btn ghost" id="cls" style="width:100%">رجوع للمتجر</button>`;dlgOpen();return}
+ const g=keep&&$('#oGov')?$('#oGov').value:(COV.oGov||SHIP[0][0]);
+ const keepVals=['oName','oPhone','oCity','oAddr','oNote'].reduce((o,i)=>{o[i]=(keep&&$('#'+i)?$('#'+i).value:COV[i])||'';return o},{});
+ const fee=(SHIP.find(s=>s[0]==g)||SHIP[0])[1],sub=cartSub(k);
+ $('#dlgIn').innerHTML=`<div class="cart" style="--sc:${CAT[k].color};--st:${CAT[k].tint}">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h3 style="margin:0">سلتك — ${CAT[k].title.replace('متجر ','')}</h3><button class="btn ghost" id="cls" style="min-height:40px;padding:6px 12px">إغلاق</button></div>
+  <div class="clist">${ids.map(id=>{const p=item(k,id);return `<div class="cline"><div class="cimg">${vis(p,56)}</div><div class="cinfo"><b>${p.n}</b><span>${egp(pp(p))}</span></div>${qtyCtl(k,id,CART[k][id])}</div>`}).join('')}</div>
+  <form id="co" class="coform" novalidate>
+   <h3>بيانات التوصيل</h3>
+   <div class="two" style="gap:0 12px">
+    <div><label for="oName">الاسم</label><input id="oName" required autocomplete="name" value="${esc(keepVals.oName||'')}"></div>
+    <div><label for="oPhone">الموبايل</label><input id="oPhone" required inputmode="tel" pattern="01[0-9]{9}" placeholder="01xxxxxxxxx" title="رقم مصري ١١ رقم يبدأ بـ 01" value="${esc(keepVals.oPhone||'')}"></div>
+    <div><label for="oGov">المحافظة</label><select id="oGov">${SHIP.map(([n])=>`<option ${n==g?'selected':''}>${n}</option>`).join('')}</select></div>
+    <div><label for="oCity">المدينة / المركز</label><input id="oCity" required value="${esc(keepVals.oCity||'')}"></div>
+   </div>
+   <label for="oAddr">العنوان بالتفصيل</label><textarea id="oAddr" rows="2" required placeholder="الشارع، رقم العمارة، الدور، علامة مميزة">${esc(keepVals.oAddr||'')}</textarea>
+   <label for="oNote">ملاحظة (اختياري)</label><input id="oNote" value="${esc(keepVals.oNote||'')}">
+   <div class="ctot"><div><span>المنتجات</span><b>${egp(sub)}</b></div><div><span>الشحن (${g})</span><b>${egp(fee)}</b></div><div class="big"><span>الإجمالي</span><b>${egp(sub+fee)}</b></div></div>
+   <p class="note">الدفع كاش عند الاستلام. هنكلمك نأكد الطلب وميعاد التوصيل قبل الشحن.</p>
+   <button class="btn" style="width:100%;background:var(--sc)">تأكيد الطلب</button>
+  </form></div>`;
+ dlgOpen();
+}
+function placeOrder(k){
+ const ids=Object.keys(CART[k]);if(!ids.length){toast('السلة فاضية','err');return}
+ const g=$('#oGov').value,fee=SHIP.find(x=>x[0]==g)[1],sub=cartSub(k);
+ const lines=ids.map(id=>{const p=item(k,id),q=CART[k][id];return `• ${p.n} × ${q} = ${pp(p)*q} ج.م`}).join('\n');
+ const phone=toDigits($('#oPhone').value);
+ const {ref:no,dup}=onceRef('OR',[k,JSON.stringify(CART[k]),phone,g].join('|'));
+ const msg=`طلب جديد من ${CAT[k].title} – كارت الخير\nرقم الطلب: ${no}\n\n${lines}\n\nالمنتجات: ${sub} ج.م\nالشحن (${g}): ${fee} ج.م\nالإجمالي: ${sub+fee} ج.م – الدفع عند الاستلام\n\nالاسم: ${clean($('#oName').value)}\nالموبايل: ${phone}\nالعنوان: ${g} – ${clean($('#oCity').value)} – ${clean($('#oAddr').value)}${clean($('#oNote').value)?'\nملاحظة: '+clean($('#oNote').value):''}`;
+ addOrder({ref:no,type:'order',title:ids.map(id=>item(k,id).n+' × '+CART[k][id]).join('، '),total:sub+fee,cart:k,tail:tail3(phone)});
+ if(!dup)cloudSave({ref:no,world:k=='edu'?'edu':'dental',title:ids.map(id=>item(k,id).n+' × '+CART[k][id]).join('، '),name:clean($('#oName').value),phone,gov:g,address:clean($('#oCity').value)+' – '+clean($('#oAddr').value),total:sub+fee,details:{store:k,items:ids.map(id=>({id,n:item(k,id).n,q:CART[k][id],p:pp(item(k,id))})),sub,ship:fee}});
+ $('#dlg').dataset.v='o:'+k;
+ $('#dlgIn').innerHTML=`<div class="done" style="--sc:${CAT[k].color}">
+  <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#1fa855" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>
+  <h3 style="font-size:22px;margin-top:8px">طلبك جاهز!</h3>${dup?'<p class="note">ده نفس الطلب اللي جهّزته من شوية — مش هيتكرر.</p>':''}<p>رقم الطلب <b><bdi>${no}</bdi></b><br>الإجمالي ${egp(sub+fee)} — الدفع عند الاستلام</p>
+  <p class="note">آخر خطوة: ابعت الطلب على واتساب عشان يوصلنا، وهنكلمك نأكده. السلة هتفضل محفوظة لحد ما تبعت.</p>
+  ${waBtn(msg,no,'ابعت الطلب على واتساب')}
+  <button class="btn ghost" data-backcart="${k}" style="width:100%;margin-top:8px">رجوع للسلة</button>
+  <button class="btn ghost" id="cls" style="width:100%;margin-top:8px">رجوع للمتجر</button></div>`;
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-backcart]');if(t)openCart(t.dataset.backcart,false)});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-scat],[data-sview],[data-sq],#cbar');if(!t)return;const d=t.dataset;
+ if(d.scat){const[k,v]=d.scat.split(':');SS[k].cat=v;document.querySelectorAll(`[data-scat^="${k}:"]`).forEach(b=>b.classList.toggle('on',b===t));refreshStore(k)}
+ else if(d.sview){const[k,id]=d.sview.split(':');openProduct(k,id)}
+ else if(d.sq){const[k,id,n]=d.sq.split(':');const q=(CART[k][id]||0)+(+n);if(+n>0&&!CART[k][id])toast('اتضاف للسلة ✓');if(q>20){toast('أقصى كمية للطلب الواحد ٢٠','err')}if(q>0)CART[k][id]=Math.min(q,20);else delete CART[k][id];saveCart();refreshStore(k)}
+ else if(t.id=='cbar'){openCart(t.dataset.k)}
+});
+document.addEventListener('input',e=>{const m=e.target.id.match(/^sq-(\w+)$/);if(m){SS[m[1]].q=e.target.value;const g=document.getElementById('sgrid-'+m[1]);if(g)g.innerHTML=grid(m[1])}});
+document.addEventListener('change',e=>{const m=e.target.id.match(/^ss-(\w+)$/);if(m){SS[m[1]].sort=e.target.value;refreshStore(m[1])}
+ if(e.target.id=='oGov'){const k=($('#dlg').dataset.v||'').split(':')[1];if(k)openCart(k,true)}});
+document.addEventListener('submit',e=>{if(e.target.id=='co'){e.preventDefault();e.stopImmediatePropagation();if(!check([['oName','name'],['oPhone','phone'],['oCity','req','المدينة أو المركز'],['oAddr','req','العنوان']],e.target))return;if(!lockSubmit(e.target))return;placeOrder($('#dlg').dataset.v.split(':')[1])}},true);
+$('#dlg').addEventListener('close',()=>{$('#dlg').dataset.v=''});
+
+/* ================= DENTAL OFFERS (reservation) ================= */
+const OFFERS=[
+ {id:'ortho',n:'كيت التقويم',sub:'عناية متكاملة لأسنانك أثناء التقويم',tag:'الأكثر طلبًا',imgs:['k-ortho'],
+  opts:[['كيت التقويم',0]],
+  inside:['فرشاة تقويم','معجون تقويم','فرش بينية','شمع تقويم','خيط تقويم'],
+  pts:['تنظيف أحسن حوالين السلك والبراكتس','بيقلل فرصة التسوس والتهاب اللثة','الشمع بيريّح من احتكاك السلك','هدية مناسبة لأي حد لسه راكب تقويم']},
+ {id:'adult',n:'كيت العناية اليومية',sub:'لأسنان نظيفة.. نفس منعش',tag:'لكل البيت',imgs:['k-daily'],
+  opts:[['الشنطة العائلية',0]],
+  inside:['فرشاة أسنان','معجون أسنان','مضمضة فموية','خيط أسنان','منعش للنفس'],
+  pts:['روتين كامل: تفريش وخيط ومضمضة','مقاس عملي للبيت والشغل والسفر','شنطة كحلي بحواف دهبي','هدية شيك لأي حد في البيت']},
+ {id:'kids',n:'كيت الأطفال',sub:'عناية لطيفة لأسنان طفلك',tag:'للأطفال',imgs:['k-kids'],
+  opts:[['كيت الأطفال',0]],
+  inside:['فرشاة صغيرة','معجون أطفال','جل للثة','فرشاة الأصابع','عضاضة'],
+  pts:['من أول سنة لحد ما يكبر','فرشاة الأصابع للبيبي قبل الفرشاة العادية','العضاضة بتريّحه وقت التسنين','شنطة بأبطال عالم الأسنان']},
+ {id:'ortho2',special:1,n:'كيت سنّونة المميز للتقويم',sub:'كيت التقويم المتكامل بتصميم سنّونة — هدية مميزة',tag:'إصدار مميز',imgs:['p4','p5','p6'],
+  opts:[['بوكس الهدية',0],['نسخة الهدايا المميزة',1],['كيت العناية بالتقويم',2]],
+  inside:['فرشاة تقويم خاصة','معجون أسنان بالفلورايد للتقويم','شمع تقويم','خيط أسنان للتقويم','فرش بينية بمقاسات مناسبة','منعش للفم','زجاجة مياه صغيرة'],
+  pts:['تنظيف أحسن حوالين السلك والبراكتس','بيقلل فرصة التسوس والتهاب اللثة','الشمع بيريّح من احتكاك السلك','هدية مناسبة لأي حد لسه راكب تقويم']},
+ {id:'kids2',special:1,n:'شنط عالم الأسنان للأطفال',sub:'شنط كحلي بلمسات دهبي وأبطال عالم الأسنان',tag:'للأطفال',imgs:['p7','p8'],
+  opts:[['شنطة مستطيلة',0],['شنطة مدوّرة',0],['شنطة ضهر',0],['شنطة الولد',1]],
+  inside:['فرشاة أطفال ناعمة','معجون أطفال بالفلورايد','كوب مضمضة','ساعة رملية دقيقتين','جدول نجوم للتفريش'],
+  pts:['بيحوّل التفريش لعادة ممتعة','الساعة الرملية بتعدّ الدقيقتين','جدول النجوم بيشجّع الطفل كل يوم','مناسبة للمدرسة والسفر']},
+ {id:'adult2',special:1,n:'كيت العناية اليومية – الشنطة الكحلي',sub:'شنطة كحلي أنيقة بحواف دهبي وفيها روتين الأسنان اليومي',tag:'لكل البيت',imgs:['p1','p2','p3'],
+  opts:[['تصميم ١',0],['تصميم ٢',1],['تصميم ٣',2]],
+  inside:['فرشاة أسنان ناعمة','معجون أسنان بالفلورايد','خيط أسنان','غسول فم','منظف لسان','حافظة فرشاة للسفر'],
+  pts:['روتين كامل: تفريش وخيط وغسول','مقاس عملي للبيت والشغل والسفر','خامة متينة بحواف دهبي','هدية شيك لأي حد في البيت']}
+];
+const GRADES=[['KG1',3],['KG2',3],['أولى ابتدائي',6],['تانية ابتدائي',6],['تالتة ابتدائي',6],['رابعة ابتدائي',8],['خامسة ابتدائي',10],['سادسة ابتدائي',10],['أولى إعدادي',10],['تانية إعدادي',10],['تالتة إعدادي',10],['أولى ثانوي',12],['تانية ثانوي',12],['تالتة ثانوي',12]];
+OFFERS.push(
+ {id:'bag',store:'edu',n:'شنطتي جاهزة',sub:'اختار السنة… وإحنا نجهّزها كاملة',tag:'جديد',imgs:['edu/o-bag'],sel:1,optLabel:'السنة الدراسية',
+  opts:GRADES.map(([g])=>[g,0]),info:i=>`هيبقى فيها حوالي <b>${ar(GRADES[i][1])} كشاكيل</b> تكفي مواد ${GRADES[i][0]}`,
+  inside:['شنطة ضهر بصورة ليمو ولولو','كشاكيل تكفي مواد السنة','كراسة للواجب','أقلام رصاص وجاف','فوطة صغيرة','زجاجة مياه'],
+  pts:['كل حاجة جاهزة من أول يوم دراسة','عدد الكشاكيل على قد مواد السنة','بتصميم أبطال عالم التعليم']},
+ {id:'kit',store:'edu',n:'عالمي – كيت التلوين والرسم',sub:'بوكس فيه كل اللي الطفل محتاجه يرسم ويلوّن ويتخيّل',imgs:['edu/o-kit'],
+  opts:[['الكيت كامل',0]],
+  inside:['١٢ قلم تلوين خشب','أستيكة وبرّاية','أوراق تلوين (فضاء، حيوانات، بحر)','كشكول «رسوماتي» باسم الطفل','كروت «تخيّل – ارسم – لوّن»'],
+  pts:['صفحات «ارسم عالمك» و«كمّل الرسمة»','بينمّي الخيال والتركيز','هدية حلوة لأي طفل']},
+ {id:'journal',store:'edu',n:'يومياتك ٢٠٢٧',sub:'كل ٣ شهور… حكاية جديدة',imgs:['edu/o-journal'],
+  opts:[['الأربعة مع بعض',0],['يناير – مارس',0],['أبريل – يونيو',0],['يوليو – سبتمبر',0],['أكتوبر – ديسمبر',0]],
+  inside:['«حكاية يومي»: التاريخ، مزاجي، ماذا حدث اليوم','«مساحة لنفسي»: أنا ممتن لـ، شيء تعلّمته، رسالة لنفسي','«وقفة مع نفسي» آخر كل ٣ شهور'],
+  pts:['٤ أجزاء بألوان مختلفة لكل ربع سنة','خفيف تشيله معاك','هدية شيك للكبار والطلبة']},
+ {id:'agenda',store:'edu',n:'أجندتي ٢٠٢٧',sub:'خطّط لهدفك',imgs:['edu/o-agenda'],
+  opts:[['أجندة ٢٠٢٧',0]],
+  inside:['نظرة على السنة كلها','تخطيط شهري وأسبوعي ويومي','متابعة العادات','الميزانية الشهرية','أهدافي وإنجازاتي في ٢٠٢٧'],
+  pts:['تنظّم مذاكرتك وشغلك في مكان واحد','غلاف أخضر بلمسات دهبي','مناسبة للطلبة الكبار والأهالي']}
+);
+const OS={};OFFERS.forEach(o=>OS[o.id]={opt:0,img:0});
+const offer=id=>OFFERS.find(o=>o.id==id);
+
+function offers(){
+ return `<div class="store offers" style="--sc:var(--pur);--st:#f1e6fc">
+ <div class="sban"><div><b>متجر عالم الأسنان</b><span>منتجات عالم الأسنان الأصلية — بتتعمل بكميات محدودة</span></div>
+  <ul><li>${ico('cash')}الدفع عند الاستلام</li><li>${ico('truck')}توصيل لكل المحافظات</li><li>${ico('phone')}بنأكد حجزك بالتليفون</li></ul></div>
+ <img class="kposter" src="shop/k-poster.jpg" alt="كيتات العناية بالأسنان من عالم الأسنان: كيت العناية اليومية وكيت التقويم وكيت الأطفال" data-oz-poster="1">
+ <div class="ogrid">${OFFERS.filter(o=>o.store!='edu'&&!o.special).map(offerCard).join('')}</div>
+ <div class="fhead" style="margin-top:22px"><b>إصدارات مميزة</b><span>كيت سنّونة وشنط عالم الأسنان</span></div>
+ <div class="ogrid">${OFFERS.filter(o=>o.special).map(offerCard).join('')}</div>
+ </div>
+ <section id="fill" class="fill"><div class="fillh"><b>ناقصك حاجة؟ كمّل الكيت</b><span>منتجات مختارة تكمّل بيها الكيت أو تجدّد اللي خلص منه.</span>
+  <ol class="fsteps"><li><b>اطلب</b>من هنا وحط عنوانك</li><li><b>بنأكد</b>طلبك بالتليفون</li><li><b>يوصلك</b>من المورد لحد البيت والدفع عند الاستلام</li></ol></div>${shop('dental',1)}</section>`;
+}
+function offerCard(o){const s=OS[o.id];return `
+ <article class="ocard" id="oc-${o.id}">
+  <div class="ogal">
+   <div class="otrack" id="ot-${o.id}">${o.imgs.map((m,i)=>`<img src="shop/${m}.jpg" alt="${o.n} – صورة ${ar(i+1)}" loading="lazy" data-oz="${o.id}:${i}">`).join('')}</div>
+   ${o.tag?`<span class="ptag">${o.tag}</span>`:''}
+   ${o.imgs.length>1?`<button class="onav nx" data-onav="${o.id}:1" aria-label="الصورة اللي بعدها">‹</button><button class="onav pv" data-onav="${o.id}:-1" aria-label="الصورة اللي قبلها">›</button>
+   <div class="odots">${o.imgs.map((_,i)=>`<i class="${i==s.img?'on':''}"></i>`).join('')}</div>`:''}
+  </div>
+  <div class="obody">
+   <h3>${o.n}</h3><p class="note" style="font-size:14px;margin:0 0 10px">${o.sub}</p>
+   ${o.sel?`<label for="os-${o.id}">${o.optLabel}</label><select id="os-${o.id}" data-osel="${o.id}">${o.opts.map(([n],i)=>`<option value="${i}" ${i==s.opt?'selected':''}>${n}</option>`).join('')}</select><p class="obag" id="ob-${o.id}">${o.info(s.opt)}</p>`:o.opts.length>1?`<div class="oopts" role="radiogroup" aria-label="اختار الشكل">${o.opts.map(([n],i)=>`<button class="ochip ${i==s.opt?'on':''}" data-oopt="${o.id}:${i}" role="radio" aria-checked="${i==s.opt}">${n}</button>`).join('')}</div>`:''}
+   ${o.inside?`<details class="oin"><summary>${o.store=='edu'?'فيها إيه؟':'جوّه الكيت إيه؟'}</summary><ul>${o.inside.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}
+   <ul class="opts">${o.pts.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <div class="ostock"><span class="pulse"></span>متوفر عدد محدود</div>
+   <button class="btn obook" data-obook="${o.id}">احجز العرض بتاعك</button>
+  </div>
+ </article>`}
+const UPS={ortho:['d14','d16','d10','d8'],kids:['d3','d4','d13','d2'],adult:['d6','d9','d11','d7'],ortho2:['d14','d16','d10','d8'],kids2:['d3','d4','d13','d2'],adult2:['d6','d9','d11','d7']};
+function upsell(id){return `<div class="ups"><b>كمّل شنطتك (اختياري)</b><span class="note">علّم على اللي عايزه يتشحن مع الحجز</span>${UPS[id].map(x=>{const p=item('dental',x);return `<label class="upr"><input type="checkbox" name="ups" value="${x}"><span class="cimg">${art(p.art,40)}</span><span class="upn">${p.n}</span><b>${egp(pp(p))}</b></label>`}).join('')}</div>`}
+function goImg(id,i){const o=offer(id),t=document.getElementById('ot-'+id);if(!t)return;i=(i+o.imgs.length)%o.imgs.length;OS[id].img=i;t.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});dots(id)}
+function dots(id){document.querySelectorAll(`#oc-${id} .odots i`).forEach((d,j)=>d.classList.toggle('on',j==OS[id].img))}
+function openReserve(id){
+ const o=offer(id),s=OS[id],d=$('#dlg');d.dataset.v='r:'+id;
+ $('#dlgIn').innerHTML=`<form id="rsv" class="rsv" novalidate>
+  <div class="rhead"><img src="shop/${o.imgs[o.opts[s.opt][1]]}.jpg" alt=""><div><b>${o.n}</b><span class="ostock" style="margin:4px 0 0"><span class="pulse"></span>متوفر عدد محدود</span></div></div>
+  ${o.sel?`<label for="rSel">${o.optLabel}</label><select id="rSel" data-osel="${id}">${o.opts.map(([n],i)=>`<option value="${i}" ${i==s.opt?'selected':''}>${n}</option>`).join('')}</select><p class="obag" id="rb-${id}">${o.info(s.opt)}</p>`:o.opts.length>1?`<label>الشكل</label><div class="oopts">${o.opts.map(([n],i)=>`<button type="button" class="ochip ${i==s.opt?'on':''}" data-ropt="${id}:${i}">${n}</button>`).join('')}</div>`:''}
+  <label>العدد</label><div class="qty big" style="${o.store=='edu'?'--sc:var(--blue);--st:#e3eeff':'--sc:var(--pur);--st:#f1e6fc'}"><button type="button" data-rq="1" aria-label="زوّد">+</button><b id="rQty">١</b><button type="button" data-rq="-1" aria-label="قلّل">−</button></div>
+  <div class="two" style="gap:0 12px">
+   <div><label for="rName">الاسم</label><input id="rName" required autocomplete="name"></div>
+   <div><label for="rPhone">الموبايل</label><input id="rPhone" required inputmode="tel" pattern="01[0-9]{9}" placeholder="01xxxxxxxxx" title="رقم مصري ١١ رقم يبدأ بـ 01"></div>
+  </div>
+  <label for="rGov">المحافظة</label><select id="rGov">${SHIP.map(([n])=>`<option>${n}</option>`).join('')}</select>
+  ${UPS[id]?upsell(id):''}
+  <label for="rAddr">العنوان (اختياري)</label><input id="rAddr" placeholder="المدينة والشارع — ممكن نكمله في المكالمة">
+  <p class="note" style="margin-top:12px">الحجز من غير أي دفع دلوقتي. هنكلمك نأكد السعر وميعاد التسليم، والدفع عند الاستلام.</p>
+  <button class="btn obook" style="width:100%;${o.store=='edu'?'background:linear-gradient(#3d82ea,#1f5fc4)':''}">أكّد الحجز</button>
+  <button type="button" class="btn ghost" id="cls" style="width:100%;margin-top:8px">رجوع للمتجر</button>
+ </form>`;
+ d.querySelector('.in').dataset.q='1';
+ dlgOpen();
+}
+function sendReserve(id){
+ const o=offer(id),opt=o.opts[OS[id].opt][0],q=+$('#dlgIn').dataset.q||1,phone=toDigits($('#rPhone').value);
+ const {ref:no,dup}=onceRef('RS',[id,opt,q,phone].join('|'));
+ const ad=[...document.querySelectorAll('[name=ups]:checked')].map(c=>item('dental',c.value)),adT=ad.reduce((a,p)=>a+pp(p),0);
+ const msg=`حجز عرض – ${o.store=='edu'?'متجر عالم التعليم':'متجر عالم الأسنان'} (كارت الخير)\nرقم الحجز: ${no}\n\nالمنتج: ${o.n}\n${o.optLabel||'الشكل'}: ${opt}\nالعدد: ${q}\n${ad.length?'\nكمّل شنطتك:\n'+ad.map(p=>'• '+p.n+' = '+pp(p)+' ج.م').join('\n')+'\nإجمالي المحتويات: '+adT+' ج.م\n':''}\nالاسم: ${clean($('#rName').value)}\nالموبايل: ${phone}\nالمحافظة: ${$('#rGov').value}${clean($('#rAddr').value)?'\nالعنوان: '+clean($('#rAddr').value):''}`;
+ addOrder({ref:no,type:'reserve',title:o.n+' — '+opt+' × '+q+(ad.length?' + '+ad.length+' منتجات':''),total:adT||0,tail:tail3(phone)});
+ if(!dup)cloudSave({ref:no,world:o.store=='edu'?'edu':'dental',title:o.n+' — '+opt+' × '+q,name:clean($('#rName').value),phone,total:adT||0,details:{offer:id,opt,q,addons:ad.map(p=>({n:p.n,p:pp(p)}))}});
+ $('#dlg').dataset.v='';
+ $('#dlgIn').innerHTML=`<div class="done">
+  <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#1fa855" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>
+  <h3 style="font-size:22px;margin-top:8px">حجزك جاهز!</h3>${dup?'<p class="note">ده نفس الحجز اللي عملته من شوية — مش هيتكرر.</p>':''}
+  <p>${esc(o.n)} — ${esc(opt)} × ${ar(q)}${ad.length?'<br>+ '+ar(ad.length)+' منتجات لتكملة الشنطة ('+egp(adT)+')':''}<br>رقم الحجز <b><bdi>${no}</bdi></b></p>
+  <p class="note">آخر خطوة: ابعت الحجز على واتساب عشان يتسجل باسمك، وهنكلمك نأكد السعر والتسليم.</p>
+  ${waBtn(msg,no,'ابعت الحجز على واتساب')}
+  <button class="btn ghost" id="cls" style="width:100%;margin-top:8px">رجوع للمتجر</button></div>`;
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-onav],[data-oopt],[data-obook],[data-ropt],[data-rq],[data-oz]');if(!t)return;const d=t.dataset;
+ if(d.onav){const[id,n]=d.onav.split(':');goImg(id,OS[id].img+(+n))}
+ else if(d.oopt){const[id,i]=d.oopt.split(':');OS[id].opt=+i;document.querySelectorAll(`[data-oopt^="${id}:"]`).forEach(b=>{const on=b===t;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});goImg(id,offer(id).opts[+i][1])}
+ else if(d.obook){openReserve(d.obook)}
+ else if(d.ropt){const[id,i]=d.ropt.split(':');OS[id].opt=+i;document.querySelectorAll('[data-ropt]').forEach(b=>b.classList.toggle('on',b===t));$('.rhead img').src='shop/'+offer(id).imgs[offer(id).opts[+i][1]]+'.jpg';
+   document.querySelectorAll(`[data-oopt^="${id}:"]`).forEach((b,j)=>b.classList.toggle('on',j==+i))}
+ else if(d.rq){const box=$('#dlgIn');let q=(+box.dataset.q||1)+(+d.rq);q=Math.max(1,Math.min(10,q));box.dataset.q=q;$('#rQty').textContent=ar(q)}
+ else if(d.oz){const[id,i]=d.oz.split(':');const o=offer(id);$('#dlgIn').innerHTML=`<img src="shop/${o.imgs[+i]}.jpg" alt="" style="width:100%;border-radius:16px;display:block"><button class="btn obook" data-obook="${id}" style="width:100%;margin-top:10px">احجز العرض بتاعك</button><button class="btn ghost" id="cls" style="width:100%;margin-top:8px">رجوع</button>`;dlgOpen()}
+});
+document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.osel;if(!id)return;const o=offer(id);OS[id].opt=+e.target.value;for(const x of ['ob-','rb-']){const el=document.getElementById(x+id);if(el)el.innerHTML=o.info(OS[id].opt)}const c=document.getElementById('os-'+id);if(c&&c!==e.target)c.value=e.target.value});
+document.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classList.contains('otrack')){const id=t.id.slice(3),i=Math.round(Math.abs(t.scrollLeft)/t.clientWidth);if(OS[id].img!=i){OS[id].img=i;dots(id)}}},true);
+document.addEventListener('submit',e=>{if(e.target.id=='rsv'){e.preventDefault();e.stopImmediatePropagation();if(!check([['rName','name'],['rPhone','phone']],e.target))return;if(!lockSubmit(e.target))return;sendReserve($('#dlg').dataset.v.split(':')[1])}},true);
+
+/* ================= EDUCATION ================= */
+const PRIMARY=['الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
+const GRADE_TINT=['#ffd54a','#ff8fb0','#2bb39a','#8fd3ff','#c9b6ff','#ffb27a'];
+const EG={};let EP=null;const ES={g:null,s:null,l:null,tab:'s',open:{},exam:null};
+let EPR={};try{EPR=JSON.parse(localStorage.getItem('kk_edu')||'{}')||{}}catch(e){}
+const eSave=()=>{try{localStorage.setItem('kk_edu',JSON.stringify(EPR))}catch(e){}};
+const eDone=id=>EPR[id]&&EPR[id].q!=null&&EPR[id].c;
+const eStarted=id=>!!EPR[id];
+async function eLoad(g){if(EG[g]||EP)return;EP=g;render();
+ try{const ac=typeof AbortController!='undefined'?new AbortController():null;const tm=ac&&setTimeout(()=>ac.abort(),30000);const r=await fetch('edu/g'+(g+1)+'.json',ac?{signal:ac.signal}:{});if(tm)clearTimeout(tm);if(!r.ok)throw 0;const total=+r.headers.get('content-length')||0;
+  if(r.body&&r.body.getReader){const rd=r.body.getReader();let got=0,parts=[];for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;const el=$('#eprog');if(el)el.textContent=ar(Math.round(got/1024))+' ك.ب'+(total?' من '+ar(Math.round(total/1024)):'')}
+   const blob=new Blob(parts);EG[g]=JSON.parse(await blob.text())}else EG[g]=await r.json()}
+ catch(e){EG[g]={err:1}}EP=null;render()}
+const eSub=()=>EG[ES.g].subjects[ES.s];
+const eLessons=s=>s.units.flatMap(u=>u.l);
+function ePct(ids){if(!ids.length)return 0;return Math.round(ids.filter(eDone).length/ids.length*100)}
+const eBar=p=>`<div class="ebar"><i style="width:${p}%"></i></div>`;
+const crumb=()=>{const c=[`<button data-ego="home">عالم التعليم</button>`];if(ES.g!=null)c.push(`<button data-ego="grade">الصف ${PRIMARY[ES.g]}</button>`);if(ES.s!=null&&EG[ES.g]&&!EG[ES.g].err)c.push(`<button data-ego="sub">${eSub().n}</button>`);return `<nav class="ecrumb" aria-label="مكانك">${c.join('<span>‹</span>')}</nav>`};
+
+V.edu=()=>`
+<div class="dhead ehead dl"><div class="wrap">
+ <img class="dlogo" src="edu-logo.png" alt="عالم التعليم">
+ <div><h2 class="sr">عالم التعليم</h2><p style="margin:0 0 10px">لخّص، اعمل خريطة ذهنية، ثبّت، وجرّب — درس درس لحد الامتحان.</p>
+ <div class="acts"><a class="btn line" href="#edu-more">اعرف أكتر عن عالم التعليم</a></div></div>
+</div></div>
+<section class="wrap">
+ ${ES.g==null&&ES.exam==null?`<div class="seg" style="grid-template-columns:1fr 1fr">${[['grades','المذاكرة'],['shop','المتجر']].map(([k,n])=>`<button data-et="${k}" class="${st.et==k?'on':''}" style="${st.et==k?'color:var(--blue)':''}">${n}</button>`).join('')}</div>`:''}
+ ${st.et=='shop'&&ES.g==null?shop('edu'):eView()}
+</section>`;
+const eShopSoon=()=>`<div class="card soonbox"><svg viewBox="0 0 260 160" aria-hidden="true"><rect x="60" y="40" width="140" height="100" rx="18" fill="#1f6fe0"/><path d="M95 40q35-40 70 0" stroke="#174fa6" stroke-width="10" fill="none"/><rect x="85" y="80" width="90" height="44" rx="10" fill="#5f9bf0"/></svg><h2>متجر عالم التعليم — قريبًا</h2><p class="note" style="max-width:30em;margin:0 auto">بنجهّز منتجات مختارة للمذاكرة والمدرسة.</p></div>`;
+
+function eView(){
+ if(ES.g==null)return eHome();
+ if(EP===ES.g||!EG[ES.g])return `${crumb()}<div class="card" style="text-align:center;padding:30px"><div class="espin"></div><p style="margin-top:12px;font-weight:700">بنحمّل دروس الصف ${PRIMARY[ES.g]}…</p><p class="note" id="eprog">جاري التحميل</p></div>`;
+ if(EG[ES.g].err)return `${crumb()}<div class="card" style="text-align:center"><p>معرفناش نحمّل الدروس. اتأكد من النت وجرّب تاني.</p><button class="btn" style="background:var(--blue)" data-eretry="1">جرّب تاني</button></div>`;
+ if(ES.exam)return eExam();
+ if(ES.l)return eLesson();
+ if(ES.s!=null)return eSubject();
+ return eGrade();
+}
+function eHome(){
+ const lock=t=>`<div class="grade lock"><b>${t}</b><span class="note" style="font-weight:700">يبدأ فبراير ٢٠٢٧</span></div>`;
+ return `${eLaterList()}
+ <div class="esteps">${[['لخّص','أهم الأفكار والمصطلحات'],['خريطة','الدرس كله في صفحة'],['ثبّت','بطاقات تغطي الدرس'],['جرّب','أسئلة وتصحيح فوري']].map(([a,b],i)=>`<div><b><span>${ar(i+1)}</span>${a}</b><small>${b}</small></div>`).join('')}</div>
+ <h3 style="margin-top:18px">المرحلة الابتدائية — الترم الأول</h3>
+ <div class="egrades">${PRIMARY.map((g,i)=>`<button class="egcard" data-eg="${i}" style="--gt:${GRADE_TINT[i]}"><span class="egn">${ar(i+1)}</span><b>الصف ${g}</b><small>ابتدائي</small></button>`).join('')}</div>
+ <h3 style="margin-top:24px">المرحلة الإعدادية — تحت المراجعة</h3>
+ <div class="grid">${['الأول','الثاني','الثالث'].map(g=>lock('الصف '+g+' الإعدادي')).join('')}</div>
+ <h3 style="margin-top:24px">المرحلة الثانوية — تحت المراجعة</h3>
+ <div class="grid">${['الأول','الثاني','الثالث'].map(g=>lock('الصف '+g+' الثانوي')).join('')}</div>
+ <p class="note" style="margin-top:12px">بنراجع محتوى الإعدادي والثانوي عشان يوصلك صح ١٠٠٪، وهيتفعّل مع بداية الترم التاني.</p>`;
+}
+function eGrade(){
+ const G=EG[ES.g];
+ return `${crumb()}<h2>الصف ${PRIMARY[ES.g]} الابتدائي</h2><p class="note">اختار المادة. المواد اللي بالإنجليزي لمدارس اللغات.</p>
+ <div class="esubs">${G.subjects.map((s,i)=>{const ids=eLessons(s),p=ePct(ids);return `<button class="escard" data-es="${i}"><span class="esic">${subIcon(s.n)}</span><span class="estx"><b>${s.n}</b><small>${ar(s.units.length)} وحدات · ${ar(ids.length)} درس</small>${eBar(p)}<small>${p?'خلصت '+ar(p)+'٪':'لسه ما بدأتش'}</small></span></button>`}).join('')}</div>`;
+}
+function subIcon(n){const m=[[/عربية/,'ع'],[/إنجليزية|English/i,'En'],[/Math/,'123'],[/رياضيات/,'١٢٣'],[/Science/,'Sci'],[/علوم/,'🔬'],[/دراسات/,'🌍'],[/دينية/,'🕌'],[/تكنولوجيا/,'💻'],[/أسرة/,'🏠'],[/زراعة/,'🌱'],[/مكتبات/,'📚'],[/إعلام/,'📰'],[/مسرح/,'🎭']];for(const[r,i]of m)if(r.test(n))return i;return '📘'}
+function eSubject(){
+ const s=eSub(),ids=eLessons(s),p=ePct(ids);
+ return `${crumb()}<div class="eshead"><div><h2 style="margin:0">${s.n}</h2>${s.book?`<p class="note" style="margin:2px 0 0">${s.book}</p>`:''}</div><div class="epct"><b>${ar(p)}٪</b><small>خلصت</small></div></div>
+ ${eBar(p)}
+ <button class="eexam" data-eexam="1"><span>⭐</span><div><b>امتحان تجريبي على المادة</b><small>٢٠ سؤال من كل الدروس — زي ليلة الامتحان</small></div><i>←</i></button>
+ ${s.units.map((u,ui)=>{const uid=ES.s+':'+ui,op=ES.open[uid]??(ui==0),up=ePct(u.l.map(x=>x.id));return `<details class="eunit" ${op?'open':''} data-eu="${uid}"><summary><b>${u.t}</b><small>${ar(u.l.length)} درس · ${ar(up)}٪</small></summary>
+  <div class="elist">${u.l.map((l,li)=>{const d=eDone(l.id),sd=eStarted(l.id);return `<button class="erow ${d?'done':sd?'half':''}" data-el="${l.id}"><span class="ern">${d?'✓':ar(li+1)}</span><span class="ert">${l.t}</span><i>←</i></button>`}).join('')}</div></details>`}).join('')}
+ <p class="note" style="margin-top:14px">${EG[ES.g].note||'الملخصات والأسئلة بصياغة التطبيق اعتمادًا على الكتاب، وقد تحتوي أخطاء؛ راجع كتابك.'}</p>`;
+}
+const TABS=[['s','لخّص'],['m','خريطة'],['f','ثبّت'],['q','جرّب'],['r','هراجع بعدين']];
+/* ---- review later ---- */
+let LATER=[];try{LATER=JSON.parse(localStorage.getItem('kk_later')||'[]')||[]}catch(e){}
+const lSave=()=>{try{localStorage.setItem('kk_later',JSON.stringify(LATER))}catch(e){}};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const lDue=()=>LATER.filter(x=>x.due<=ymd(new Date()));
+const dLabel=s=>{const t=ymd(new Date());if(s==t)return 'النهارده';if(s==addDays(1))return 'بكرة';if(s<t)return 'فات ميعاده';const d=new Date(s+'T12:00');return DAYS[d.getDay()]+' '+ar(d.getDate())+'/'+ar(d.getMonth()+1)};
+const tLabel=t=>{if(!t)return '';let[h,m]=t.split(':').map(Number);const pm=h>=12;h=h%12||12;return ar(h)+(m?':'+ar(String(m).padStart(2,'0')):'')+(pm?' م':' ص')};
+function calLink(x){const z=n=>String(n).padStart(2,'0');const[h,m]=(x.time||'17:00').split(':').map(Number);const d=new Date(x.due+'T12:00');d.setHours(h,m,0,0);const e=new Date(d.getTime()+20*60000);
+ const f=v=>v.getFullYear()+z(v.getMonth()+1)+z(v.getDate())+'T'+z(v.getHours())+z(v.getMinutes())+'00';
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('هراجع: '+x.t)+'&dates='+f(d)+'/'+f(e)+'&details='+encodeURIComponent('مراجعة درس من عالم التعليم – كارت الخير ('+x.sub+' – الصف '+PRIMARY[x.g]+')')}
+function eLater(L){const x=LATER.find(y=>y.id==ES.l);const t1=ymd(new Date());
+ if(x)return `<div class="card elater"><div class="elok">📌 الدرس ده عندك في «هراجع بعدين»<br><b>${dLabel(x.due)}${x.time?' الساعة '+tLabel(x.time):''}</b></div>
+  <a class="btn" style="width:100%;background:#1fa855;margin-top:10px" href="${calLink(x)}">⏰ ضيف تذكير في تقويم الموبايل</a>
+  <p class="note" style="margin-top:6px">التذكير بيتحط في Google Calendar وبيرنّ على موبايلك في الميعاد. وكمان هتلاقي الدرس أول ما تفتح عالم التعليم.</p>
+  <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost" data-lchg="1">غيّر الميعاد</button><button class="btn ghost" data-ldone="${ES.l}">راجعته ✓ شيله</button></div></div>`;
+ return `<div class="card elater"><h3>هذاكر الدرس ده بعدين</h3><p class="note">اختار إمتى، وهنفكّرك.</p>
+  <div class="chips" style="margin:10px 0">${[['بكرة',1],['بعد ٣ أيام',3],['بعد أسبوع',7],['قبل الامتحان',10]].map(([n,d],i)=>`<button class="chip ${i==0?'on':''}" data-lq="${d}">${n}</button>`).join('')}</div>
+  <div class="two" style="gap:0 12px"><div><label for="lDate">اليوم</label><input type="date" id="lDate" min="${t1}" value="${addDays(1)}"></div><div><label for="lTime">الساعة</label><input type="time" id="lTime" value="17:00"></div></div>
+  <button class="btn" style="width:100%;margin-top:12px;background:var(--blue)" data-lsave="1">📌 حطه في «هراجع بعدين»</button></div>`}
+function eLaterList(){if(!LATER.length)return '';const L2=[...LATER].sort((a,b)=>(a.due+a.time).localeCompare(b.due+b.time)),t=ymd(new Date());
+ return `<div class="card elist2"><h3 style="margin-bottom:8px">📌 هراجع بعدين <small class="note">(${ar(LATER.length)})</small></h3>${L2.map(x=>`<div class="lrow ${x.due<=t?'due':''}"><button data-lopen="${x.id}"><b>${x.t}</b><small>${x.sub} · الصف ${PRIMARY[x.g]} · ${dLabel(x.due)}${x.time?' '+tLabel(x.time):''}</small></button><button class="lx" data-ldone="${x.id}" aria-label="شيله">✓</button></div>`).join('')}</div>`}
+async function lOpen(id){const x=LATER.find(y=>y.id==id);if(!x)return;ES.g=x.g;ES.exam=null;if(!EG[x.g]){ES.s=null;ES.l=null;await eLoad(x.g)}const G=EG[x.g];if(!G||G.err)return;ES.s=G.subjects.findIndex(s=>s.n==x.sub);if(ES.s<0)ES.s=0;ES.l=x.id;ES.tab='s';EF=null;EQ=null;if(location.hash!='#edu')location.hash='edu';render();navPush();eTop()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-lq],[data-lsave],[data-ldone],[data-lchg],[data-lopen]');if(!t)return;const d=t.dataset;
+ if(d.lq){document.querySelectorAll('[data-lq]').forEach(b=>b.classList.toggle('on',b===t));$('#lDate').value=addDays(+d.lq)}
+ else if(d.lsave){const L=EG[ES.g].lessons[ES.l];LATER=LATER.filter(x=>x.id!=ES.l);LATER.push({id:ES.l,t:L.t,g:ES.g,sub:eSub().n,due:$('#lDate').value||addDays(1),time:$('#lTime').value||''});lSave();render();toast('اتحط في «هراجع بعدين» ✓')}
+ else if(d.ldone){LATER=LATER.filter(x=>x.id!=d.ldone);lSave();render()}
+ else if(d.lchg){LATER=LATER.filter(x=>x.id!=ES.l);lSave();render()}
+ else if(d.lopen){lOpen(d.lopen)}});
+let EF=null,EQ=null;
+function eLesson(){
+ const s=eSub(),all=eLessons(s),i=all.findIndex(x=>x.id==ES.l),L=EG[ES.g].lessons[ES.l],pr=EPR[ES.l]||{};
+ return `${crumb()}<div class="elhead"><small>${s.units.find(u=>u.l.some(x=>x.id==ES.l)).t}</small><h2 style="margin:2px 0 0">${L.t}</h2></div>
+ <div class="etabs" role="tablist">${TABS.map(([k,n])=>`<button role="tab" aria-selected="${ES.tab==k}" class="${ES.tab==k?'on':''}" data-et2="${k}">${n}${k=='f'&&pr.c?' ✓':''}${k=='q'&&pr.q!=null?' ✓':''}${k=='r'&&LATER.some(x=>x.id==ES.l)?' 📌':''}</button>`).join('')}</div>
+ <div class="ebody">${ES.tab=='s'?eSum(L):ES.tab=='m'?eMM(L):ES.tab=='f'?eCards(L):ES.tab=='r'?eLater(L):eQuiz(L)}</div>
+ <div class="enav">${i>0?`<button class="btn ghost" data-el="${all[i-1].id}">→ الدرس اللي قبله</button>`:'<span></span>'}${i<all.length-1?`<button class="btn" style="background:var(--blue)" data-el="${all[i+1].id}">الدرس اللي بعده ←</button>`:''}</div>`;
+}
+const eSum=L=>`<div class="card"><h3>أهم الأفكار</h3><ul class="esum">${L.sum.map(x=>`<li>${x}</li>`).join('')}</ul>
+ ${L.terms.length?`<h3 style="margin-top:14px">مصطلحات</h3><div class="eterms">${L.terms.map(t=>`<div><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div>`:''}
+ ${L.tip?`<p class="etip"><b>لولي الأمر:</b> ${L.tip}</p>`:''}</div>
+ <button class="btn" style="width:100%;background:var(--blue);margin-top:12px" data-et2="m">كمّل: الخريطة الذهنية ←</button>`;
+function eMM(L){const m=L.mm;if(!m)return `<div class="card"><p>مفيش خريطة للدرس ده.</p></div>`;const H=[205,330,150,28,280,350,95];
+ return `<div class="card mm"><div class="mmc">${m.c}${m.g?`<small class="mmg">${m.g}</small>`:''}</div><div class="mmt">${m.b.map((b,i)=>`<div class="mmb" style="--h:${H[i%H.length]}"><div class="mmh"><i></i>${b[0]}</div>${b[1].map(x=>`<span class="mml">${x}</span>`).join('')}</div>`).join('')}</div>
+ <p class="note">جرّب ترسم الخريطة دي في كراستك من الذاكرة، وبعدين قارن.</p></div>
+ <button class="btn" style="width:100%;background:var(--blue);margin-top:12px" data-et2="f">كمّل: ثبّت ←</button>`}
+function eCards(L){
+ if(!EF||EF.id!=ES.l)EF={id:ES.l,q:L.cards.map((_,i)=>i),show:0,ok:0,n:L.cards.length};
+ if(!EF.q.length){if(!(EPR[ES.l]||{}).c){EPR[ES.l]={...(EPR[ES.l]||{}),c:1};eSave()}
+  return `<div class="card" style="text-align:center"><div style="font-size:48px">🎉</div><h3>خلصت بطاقات الدرس!</h3><p class="note">${ar(EF.n)} بطاقة غطّت الدرس كله.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" data-ecr="1">ابدأ تاني</button><button class="btn" style="background:var(--blue)" data-et2="q">كمّل: جرّب ←</button></div></div>`}
+ const c=L.cards[EF.q[0]],done=EF.n-EF.q.length;
+ return `${L.fix&&!/الشرح|افهم|النشاط/.test(L.fix)?`<p class="note">${L.fix}</p>`:''}
+ <div class="eprog"><span>${ar(done)} / ${ar(EF.n)}</span>${eBar(done/EF.n*100)}</div>
+ <button class="ecard ${EF.show?'flip':''}" data-eflip="1"><span class="ecq">${c[0]}</span>${EF.show?`<span class="eca">${c[1]}</span>`:`<small>فكّر في الإجابة… وبعدين اضغط</small>`}</button>
+ ${EF.show?`<div class="ecbtn"><button class="btn" style="background:#1fa855" data-eck="1">عرفتها ✓</button><button class="btn ghost" data-eck="0">محتاج أراجعها ↻</button></div>`:''}`;
+}
+function eQuiz(L,exam){
+ const src=exam?ES.exam.qs:L.quiz;
+ if(!EQ||EQ.key!=(exam?'exam':ES.l))EQ={key:exam?'exam':ES.l,i:0,score:0,pick:null,wrong:[],hint:0};
+ if(EQ.i>=src.length){const pct=Math.round(EQ.score/src.length*100);
+  if(!exam){EPR[ES.l]={...(EPR[ES.l]||{}),q:pct};eSave()}
+  return `<div class="card" style="text-align:center"><div class="escore" style="--p:${pct}"><b>${ar(EQ.score)}/${ar(src.length)}</b></div>
+  <h3>${pct>=90?'ممتاز! جاهز للامتحان':pct>=70?'كويس جدًا — راجع الغلطات':'محتاج تراجع الملخص والخريطة تاني'}</h3>
+  ${EQ.wrong.length?`<div class="ewrong"><b>راجع دول:</b>${EQ.wrong.map(w=>`<p>• ${w.q}<br><small>الإجابة: ${w.a}</small></p>`).join('')}</div>`:''}
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" data-eqr="1">${exam?'امتحان جديد':'جرّب تاني'}</button>${exam?`<button class="btn" style="background:var(--blue)" data-ego="sub">رجوع للمادة</button>`:''}</div></div>`}
+ const q=src[EQ.i],picked=EQ.pick!=null;
+ return `<div class="eprog"><span>سؤال ${ar(EQ.i+1)} من ${ar(src.length)}</span>${eBar(EQ.i/src.length*100)}</div>
+ <div class="card"><p class="eqq">${q.q}</p>${exam&&q.from?`<small class="note">من درس: ${q.from}</small>`:''}
+ ${q.o.map((o,i)=>`<button class="eopt ${picked?(i==q.a?'ok':i==EQ.pick?'x':''):''}" data-eqa="${i}" ${picked?'disabled':''}>${o}</button>`).join('')}
+ ${!picked&&q.h?(EQ.hint?`<p class="etip">💡 ${q.h}</p>`:`<button class="btn ghost" data-eqh="1" style="min-height:40px">تلميح</button>`):''}
+ ${picked?`<p class="efb ${EQ.pick==q.a?'good':'bad'}">${EQ.pick==q.a?'صح! ':'مش دي. '}${q.e||''}</p><button class="btn" style="width:100%;background:var(--blue)" data-eqn="1">${EQ.i<src.length-1?'السؤال اللي بعده ←':'شوف النتيجة'}</button>`:''}</div>`;
+}
+function eExam(){const s=eSub();return `${crumb()}<h2 style="margin-bottom:4px">امتحان تجريبي: ${s.n}</h2><p class="note">أسئلة متلخبطة من كل دروس المادة.</p>${eQuiz(null,1)}`}
+function eMkExam(){const s=eSub(),pool=[];for(const l of eLessons(s)){const L=EG[ES.g].lessons[l.id];for(const q of L.quiz)pool.push({...q,from:l.t})}
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}ES.exam={qs:pool.slice(0,20)};EQ=null}
+function eTop(){const a=document.querySelector('.ecrumb')||document.querySelector('.etabs');if(a)a.scrollIntoView({block:'start'});}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-eg],[data-es],[data-el],[data-et2],[data-ego],[data-eflip],[data-eck],[data-ecr],[data-eqa],[data-eqn],[data-eqh],[data-eqr],[data-eexam],[data-eretry]');if(!t)return;const d=t.dataset;
+ if(d.eg){ES.g=+d.eg;ES.s=null;ES.l=null;ES.exam=null;eLoad(ES.g);render();navPush();eTop()}
+ else if(d.eretry){delete EG[ES.g];eLoad(ES.g)}
+ else if(d.es){ES.s=+d.es;ES.l=null;render();navPush();eTop()}
+ else if(d.el){ES.l=d.el;ES.tab='s';EF=null;EQ=null;render();navPush();eTop()}
+ else if(d.et2){ES.tab=d.et2;render();navSave();eTop()}
+ else if(d.ego){if(d.ego=='home'){ES.g=null;ES.s=null}else if(d.ego=='grade'){ES.s=null}ES.l=null;ES.exam=null;render();navPush();eTop()}
+ else if(d.eflip){EF.show=1;render()}
+ else if(d.eck){const x=EF.q.shift();if(d.eck=='0')EF.q.push(x);EF.show=0;render()}
+ else if(d.ecr){EF=null;render()}
+ else if(d.eqa){EQ.pick=+d.eqa;const src=ES.exam&&!ES.l?ES.exam.qs:EG[ES.g].lessons[ES.l].quiz,q=src[EQ.i];if(EQ.pick==q.a)EQ.score++;else EQ.wrong.push({q:q.q,a:q.o[q.a]});render()}
+ else if(d.eqn){EQ.i++;EQ.pick=null;EQ.hint=0;render();eTop()}
+ else if(d.eqh){EQ.hint=1;render()}
+ else if(d.eqr){if(ES.exam)eMkExam();EQ=null;render();eTop()}
+ else if(d.eexam){eMkExam();ES.l=null;render();navPush();eTop()}
+});
+document.addEventListener('toggle',e=>{const u=e.target.dataset&&e.target.dataset.eu;if(u)ES.open[u]=e.target.open},true);
+
+/* ---- learn more ---- */
+V['edu-more']=()=>`
+<div class="mhero emhero"><div class="wrap">
+ <div><a href="#edu" style="text-decoration:none;opacity:.85;font-weight:600">→ رجوع لعالم التعليم</a>
+ <img src="edu-logo.png" alt="عالم التعليم" style="width:min(100%,300px);display:block;margin:10px 0 4px;filter:drop-shadow(0 10px 18px #0005)"><h1 style="margin-top:4px;font-size:clamp(26px,5vw,38px)"><span style="color:var(--gold2)">ذاكر أذكى، مش أكتر</span></h1>
+ <p>ملخصات وخرايط ذهنية وبطاقات وأسئلة لكل درس من أولى لسادسة ابتدائي — الترم الأول. معمول عشان الطالب يلحق يراجع المنهج كله قبل الامتحان.</p>
+ <div class="facts"><span>٦ صفوف</span><span>+١٬١٠٠ درس</span><span>عربي ولغات</span><span>من غير تسجيل</span></div></div>
+ <div class="emart"><div class="esteps big">${[['لخّص','اقرأ أهم الأفكار والمصطلحات في دقيقتين'],['خريطة','شوف الدرس كله في صفحة واحدة مترابطة'],['ثبّت','بطاقات بتغطي الدرس — اللي ماعرفتهوش بيرجعلك تاني'],['جرّب','أسئلة اختيار بتلميح وتصحيح وشرح فوري']].map(([a,b],i)=>`<div><b><span>${ar(i+1)}</span>${a}</b><small>${b}</small></div>`).join('')}</div></div>
+</div></div>
+<div class="wrap">
+ <section><h2>خطة الـ ١٠ أيام قبل الامتحان</h2>
+  <div class="eplan">${[['الأيام ١–٦','كل يوم مادة أو اتنين: لخّص ← خريطة لكل درس، وبعدين ثبّت لحد ما تخلص البطاقات.'],['الأيام ٧–٨','جرّب أسئلة كل درس، والدرس اللي جبت فيه أقل من ٧٠٪ ارجع لملخصه وخريطته.'],['اليوم ٩','امتحان تجريبي على كل مادة — ٢٠ سؤال متلخبطين من كل الدروس.'],['ليلة الامتحان','الخرايط الذهنية بس، ونوم بدري.']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div></section>
+ <section><h2>متاح دلوقتي</h2>
+  <div class="egrades">${PRIMARY.map((g,i)=>`<button class="egcard" data-eg="${i}" data-go-edu="1" style="--gt:${GRADE_TINT[i]}"><span class="egn">${ar(i+1)}</span><b>الصف ${g}</b><small>ابتدائي</small></button>`).join('')}</div>
+  <p class="note" style="margin-top:10px">الإعدادي والثانوي تحت المراجعة، وهيتفعّلوا مع بداية الترم التاني (فبراير ٢٠٢٧).</p></section>
+ <section class="card faq"><h2>أسئلة بتتكرر</h2>
+  ${[['المحتوى ده من الكتاب المدرسي؟','الملخصات والأسئلة مكتوبة بصياغة التطبيق اعتمادًا على كتب الوزارة للترم الأول، مش نص الكتاب نفسه. ممكن يكون فيها أخطاء، فدايمًا ارجع لكتابك ومدرّسك.'],['محتاج أعمل حساب؟','لأ. تقدّمك بيتحفظ على الموبايل بتاعك بس.'],['إيه الفرق بين ثبّت وجرّب؟','ثبّت بطاقات سؤال وجواب بتحفّظك الدرس كله، وجرّب أسئلة اختيار بتقيس فهمك وبتديك درجة.'],['المتجر فين؟','متجر عالم التعليم قريب — بنجهّز منتجات مختارة للمذاكرة والمدرسة.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>
+ <section><div class="cta" style="border-color:var(--gold2)"><h2>يلا نبدأ المذاكرة</h2><p style="opacity:.9">اختار الصف وابدأ بأول درس.</p><a class="btn gold" href="#edu">ادخل عالم التعليم</a></div></section>
+</div>`;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go-edu]');if(t){location.hash='edu'}},true);
+
+let openGrade=null;
+
+/* ================= SERVICES ================= */
+const SVC_CATS=['صيانة وتصليح','نقل وتوصيل','دروس ومذاكرة','صحة وعناية','تنظيف','تصميم وطباعة','حرف ومهن','حاجة تانية'];
+V.services=()=>`
+<section class="wrap">
+ <div class="svhero"><img src="svc-logo.png" alt="عالم الخدمات" style="width:min(100%,320px);display:block;margin:0 auto 10px;filter:drop-shadow(0 10px 18px #0005)"><span class="pill" style="background:#fff;color:#5c2208">قريبًا</span><h2 class="sr">عالم الخدمات</h2><p style="font-family:'Baloo Bhaijaan 2',Cairo,sans-serif;font-size:22px;font-weight:800;line-height:1.4;margin:6px 0 8px;opacity:1">مهارتك تستاهل تتشاف… واحتياجك يستاهل يتقضي.</p><p>في عالم الخدمات، عرّف الناس بشغلك أو اكتب الخدمة اللي محتاجها… يمكن فرصتك تبدأ من هنا.</p></div>
+ <form id="svf" class="card svform" novalidate>
+  <h3>عندك خدمة؟ اكتبها</h3>
+  <div class="svtype" role="radiogroup" aria-label="نوع الطلب">
+   <label><input type="radio" name="svk" value="بقدّم خدمة" checked> أنا بقدّم خدمة</label>
+   <label><input type="radio" name="svk" value="محتاج خدمة"> أنا محتاج خدمة</label>
+  </div>
+  <label>المجال</label>
+  <div class="svcats">${SVC_CATS.map((c,i)=>`<button type="button" class="ochip ${i==0?'on':''}" data-svc2="${c}">${c}</button>`).join('')}</div>
+  <label for="svD">اكتب الخدمة بالتفصيل</label><textarea id="svD" rows="3" required placeholder="مثلاً: سباك في سيدي غازي، أو محتاج مدرّس رياضيات لتانية إعدادي"></textarea>
+  <div class="two" style="gap:0 12px">
+   <div><label for="svN">الاسم</label><input id="svN" required autocomplete="name"></div>
+   <div><label for="svP">الموبايل</label><input id="svP" required inputmode="tel" pattern="01[0-9]{9}" placeholder="01xxxxxxxxx" title="رقم مصري ١١ رقم يبدأ بـ 01"></div>
+  </div>
+  <label for="svG">المحافظة / المنطقة</label><input id="svG" placeholder="مثلاً: كفر الشيخ – سيدي غازي">
+  <button class="btn" style="width:100%;margin-top:14px;background:var(--org)">ابعت الخدمة</button>
+  <p class="note" style="margin-top:8px">بنراجع كل خدمة قبل ما تتعرض في عالم الخدمات لما يفتح.</p>
+ </form>
+ <div id="svMsg"></div>
+</section>`;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-svc2]');if(!t)return;document.querySelectorAll('[data-svc2]').forEach(b=>b.classList.toggle('on',b===t))});
+document.addEventListener('submit',e=>{if(e.target.id!='svf')return;e.preventDefault();e.stopImmediatePropagation();
+ if(!check([['svD','req','تفاصيل الخدمة'],['svN','name'],['svP','phone']],e.target))return;if(!lockSubmit(e.target))return;
+ const k=document.querySelector('[name=svk]:checked').value,c=document.querySelector('[data-svc2].on').dataset.svc2,phone=toDigits($('#svP').value);
+ const {ref,dup}=onceRef('SV',[k,c,clean($('#svD').value),phone].join('|'));
+ const msg=`عالم الخدمات – كارت الخير\nرقم الطلب: ${ref}\n${k}\nالمجال: ${c}\nالتفاصيل: ${clean($('#svD').value)}\n\nالاسم: ${clean($('#svN').value)}\nالموبايل: ${phone}${clean($('#svG').value)?'\nالمنطقة: '+clean($('#svG').value):''}`;
+ addOrder({ref,type:'service',title:k+' — '+c,tail:tail3(phone)});
+ if(!dup)cloudSave({ref,world:'services',title:k+' — '+c,name:clean($('#svN').value),phone,gov:clean($('#svG').value),details:{type:k,field:c,desc:clean($('#svD').value)}});
+ $('#svMsg').innerHTML=`<div class="card" style="text-align:center;margin-top:12px;max-width:620px;margin-inline:auto"><p class="ok">${dup?'ده نفس اللي بعته من شوية — مش هيتكرر. ':''}تمام! خدمتك جاهزة برقم <b><bdi>${ref}</bdi></b>. ابعتها على واتساب عشان توصلنا.</p><div style="margin-top:10px">${waBtn(msg,ref,'ابعت على واتساب')}</div></div>`;
+ $('#svMsg').scrollIntoView({behavior:'smooth',block:'center'})},true);
+
+/* ================= ROUTER & EVENTS ================= */
+const SUB=['m-svc','m-home','m-parents','m-about','m-faq','m-visit'];
+function render(){
+  let r=location.hash.slice(1)||'home';
+  if(SUB.includes(r))r='dental-more';
+  if(r=='dental-store'){st.dm='shop';r='dental'}
+  if(r=='edu-store'){st.et='shop';ES.g=null;ES.exam=null;r='edu'}
+  const v=V[r]?r:'home';
+  $('#app').innerHTML=V[v]();
+  const tab=v=='dental-more'?'dental':v=='edu-more'?'edu':v;
+  document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t==tab));
+  const h=location.hash.slice(1);if(SUB.includes(h))document.getElementById(h)?.scrollIntoView();
+  cartBar();
+}
+let cur='';
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(SUB.includes(h)&&cur=='dental-more'){document.getElementById(h)?.scrollIntoView({behavior:'smooth'});return}
+  openGrade=null;render();navSave();cur=SUB.includes(h)?'dental-more':h;if(!SUB.includes(h))scrollTo(0,0)});
+
+
+function closePlayer(fromUi){if(fromUi&&history.state&&history.state.player){history.back();return}const v=$('#pVid');v.pause();v.removeAttribute('src');v.load();$('#player').hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#player').hidden)closePlayer(1)});
+window.addEventListener('hashchange',()=>{POPPING=true;if(!$('#player').hidden)closePlayer();if($('#dlg').open)$('#dlg').close();POPPING=false});
+const ar=n=>String(n).replace(/\d/g,x=>'٠١٢٣٤٥٦٧٨٩'[x]);
+const ZONES=['فوق يمين','فوق شمال','تحت شمال','تحت يمين'];
+function tick(noDec){
+  if(!noDec)tleft--;
+  if(tleft<=0){clearInterval(tmr);tmr=null;tleft=0;$('#zone').textContent='عاش! سنانك بتلمع'}
+  else if(tmr)$('#zone').textContent='فرّش: '+ZONES[Math.min(3,Math.floor((120-tleft)/30))];
+  $('#tm').textContent=ar(Math.floor(tleft/60))+':'+ar(pad(tleft%60));
+  $('#tb').style.width=((120-tleft)/120*100)+'%';
+}
+function goDental(mode){st.dm=mode;clearInterval(tmr);tmr=null;tleft=120;
+  if(location.hash!=='#dental'){location.hash='dental'}else{render()}
+  setTimeout(()=>document.querySelector('.seg')?.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-grade]');if(!t)return;
+  const d=t.dataset,b=st.bk;
+  if(d.dm){if(d.go)goDental(d.dm);else{st.dm=d.dm;clearInterval(tmr);tmr=null;tleft=120;render();navPush()}}
+  else if(d.hs){const k=d.hs;
+    if(k=='book')goDental('book');
+    else if(k=='follow'){b.svc='check';goDental('book')}
+    else if(k=='fun')goDental('fun');
+    else if(k=='prev'){document.getElementById('m-parents')?.scrollIntoView({behavior:'smooth'})}
+    else{const el=document.getElementById('svc-'+k);if(el){document.querySelectorAll('details.svc').forEach(x=>x.open=x===el);el.scrollIntoView({behavior:'smooth',block:'start'})}}}
+  else if(d.booksvc){b.svc=d.booksvc=='kids'?'kids':d.booksvc;if(d.booksvc=='kids')b.who='child';goDental('book')}
+  else if(d.et){st.et=d.et;openGrade=null;render();navPush()}
+  else if(d.grade){openGrade=+d.grade;render()}
+  else if(t.id=='back'){openGrade=null;render()}
+  else if(d.svc){b.svc=d.svc;render()}
+  else if(d.who){b.who=d.who;render()}
+  else if(d.day){b.date=d.day;render()}
+  else if(d.per){b.per=d.per;render()}
+  else if(t.id=='cls'){$('#dlg').close()}
+  else if(d.play){const[f,ttl]=VIDS[+d.play],v=$('#pVid');$('#pErr').hidden=true;v.onerror=()=>{$('#pErr').hidden=false};v.src='videos/'+f+'.mp4';$('#pTitle').textContent=ttl;$('#player').hidden=false;document.body.style.overflow='hidden';try{history.pushState({kk:snap(),player:1},'')}catch(e){}
+    v.play().catch(()=>{});try{const fs=v.requestFullscreen||v.webkitEnterFullscreen;fs&&Promise.resolve(fs.call(v)).catch(()=>{})}catch(err){}}
+  else if(t.id=='pClose'){closePlayer(1)}
+  else if(t.id=='nextFact'){factI=(factI+1)%FACTS.length;$('#fact').textContent=FACTS[factI]}
+  else if(d.qa){const ok=+d.qa===QUIZ[quizI].c;if(ok)score++;
+    document.querySelectorAll('[data-qa]').forEach(x=>{x.disabled=true;if(+x.dataset.qa===QUIZ[quizI].c)x.classList.add('right')});
+    $('#qMsg').textContent=ok?'برافو! إجابة صح.':'مش دي — الإجابة الصح باللون الأخضر.';
+    setTimeout(()=>{quizI++;$('#quiz').innerHTML=quizHTML()},1300)}
+  else if(t.id=='qAgain'){quizI=0;score=0;$('#quiz').innerHTML=quizHTML()}
+  else if(t.id=='tStart'){if(tmr)return;tmr=setInterval(tick,1000);tick(true)}
+  else if(t.id=='tReset'){clearInterval(tmr);tmr=null;tleft=120;tick(true);$('#zone').textContent='جاهز؟'}
+});
+
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(f.id=='bk'){const b=st.bk;if(!b.svc||!b.date||!b.per){toast('اختار الخدمة واليوم والوقت الأول','err');return}
+    if(!check([['bkName','name'],['bkPhone','phone']],f))return;if(!lockSubmit(f))return;
+    const s=SVCS.find(x=>x[0]==b.svc)[1],dt=new Date(b.date+'T12:00');
+    const day=DAYS[dt.getDay()]+' '+dt.getDate()+'/'+(dt.getMonth()+1);
+    const who={me:'ليّا',child:'لطفلي'+($('#bkAge')?' ('+$('#bkAge').value+')':''),other:'لحد تاني'}[b.who];
+    const name=clean($('#bkName').value),phone=toDigits($('#bkPhone').value),note=clean($('#bkNote').value);
+    const {ref,dup}=onceRef('BK',[b.svc,b.date,b.per,phone].join('|'));
+    const msg=`طلب حجز – عالم الأسنان (كارت الخير)\nرقم الحجز: ${ref}\nالخدمة: ${s}\nالزيارة: ${who}\nاليوم: ${day} – ${b.per}\nالاسم: ${name}\nالموبايل: ${phone}${$('#bkWa').checked?' (واتساب)':''}${note?'\nملاحظة: '+note:''}`;
+    addOrder({ref,type:'booking',title:`${s} — ${day} ${b.per}`,tail:tail3(phone)});
+    if(!dup)cloudSave({ref,world:'dental',title:`${s} — ${day} ${b.per}`,name,phone,details:{svc:s,date:b.date,period:b.per,who:b.who,age:b.who=='child'&&$('#bkAge')?$('#bkAge').value:null,note:note||null,wa:$('#bkWa').checked}});
+    $('#bkMsg').innerHTML=`<div class="ok" style="margin-top:12px">${dup?'ده نفس طلبك اللي اتعمل من شوية — مش هيتكرر.<br>':''}طلبك جاهز برقم <b><bdi>${ref}</bdi></b><br>${esc(s)} — ${esc(day)} ${esc(b.per)}.<br>اضغط تحت عشان تبعته للعيادة على واتساب، والعيادة هتتصل تأكد الساعة.</div><div style="margin-top:10px">${waBtn(msg,ref,'ابعت الطلب على واتساب')}</div><a class="note" href="#my-orders" style="display:inline-block;margin-top:8px">تابع حجوزاتك من «طلباتي»</a>`;
+    $('#bkMsg').scrollIntoView({behavior:'smooth',block:'center'})}
+  else if(f.id=='notify'){$('#nMsg').innerHTML='<p class="ok">تمام! هنبلغك أول ما عالم الخدمات يفتح.</p>';f.reset()}
+});
+
+cur=location.hash.slice(1);render();navSave();netBanner();
+}
+</script>
+<style>
+.instb{border:0;background:var(--gold);color:#2b2000;font-weight:800;border-radius:99px;padding:8px 14px;min-height:40px;font-size:14px;margin-inline-start:8px}
+.isteps{display:grid;gap:10px;margin:10px 0}.isteps div{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:10px 12px}.isteps b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
+#updb{position:fixed;z-index:70;left:12px;right:12px;bottom:calc(140px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;background:var(--deep);color:#fff;border:2px solid var(--gold2);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:700}
+#updb button{margin-inline-start:auto;border:0;background:var(--gold);color:#2b2000;font-weight:800;border-radius:12px;padding:8px 14px;min-height:40px}
+</style>
+<script>
+(function(){
+ /* build 202612230123 */
+ if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{
+   const ask=w=>{if(document.getElementById('updb'))return;const d=document.createElement('div');d.id='updb';d.innerHTML='<span>فيه نسخة جديدة من التطبيق</span><button>حدّث دلوقتي</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip')};document.body.appendChild(d)};
+   if(reg.waiting&&navigator.serviceWorker.controller)ask(reg.waiting);
+   reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)ask(w)})});
+   setInterval(()=>reg.update().catch(()=>{}),30*60*1000);
+  }).catch(()=>{});
+  let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})})}
+ const btn=document.getElementById('instBtn');let dp=null;
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!standalone)btn.hidden=false});
+ if(ios&&!standalone)btn.hidden=false;
+ addEventListener('appinstalled',()=>{btn.hidden=true});
+ btn.addEventListener('click',async()=>{
+  if(dp){dp.prompt();await dp.userChoice.catch(()=>{});dp=null;btn.hidden=true;return}
+  const box=document.getElementById('dlgIn');
+  box.innerHTML=ios?`<h3>ثبّت كارت الخير على الآيفون</h3><div class="isteps"><div><b>١</b><span>افتح الموقع من <strong>Safari</strong>.</span></div><div><b>٢</b><span>دوس زرار المشاركة <strong>⬆︎</strong> اللي تحت.</span></div><div><b>٣</b><span>اختار <strong>«إضافة إلى الشاشة الرئيسية»</strong> وبعدين «إضافة».</span></div></div><button class="btn" id="cls" style="width:100%;background:var(--green)">تمام</button>`
+  :`<h3>ثبّت كارت الخير</h3><div class="isteps"><div><b>١</b><span>افتح الموقع من <strong>Chrome</strong>.</span></div><div><b>٢</b><span>دوس على النقط التلاتة <strong>⋮</strong> فوق.</span></div><div><b>٣</b><span>اختار <strong>«تثبيت التطبيق»</strong> أو «إضافة إلى الشاشة الرئيسية».</span></div></div><button class="btn" id="cls" style="width:100%;background:var(--green)">تمام</button>`;
+  dlgOpen()});
+})();
+</script>
+</body></html>

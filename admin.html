@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>كارت الخير – لوحة التحكم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f7f1;--card:#fff;--ink:#10261a;--mut:#5b6e61;--line:#dbe6da;--green:#0c5a2a;--deep:#0a4a22;--gold:#f6b800;--soft:#e8f2e7;--red:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+header{background:var(--deep);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header h1{font-size:18px;margin:0}
+header .sp{flex:1}
+header small{opacity:.8}
+button,select,input,textarea{font:inherit}
+.btn{border:0;border-radius:12px;padding:9px 14px;min-height:42px;font-weight:700;cursor:pointer;background:var(--green);color:#fff}
+.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.gold{background:var(--gold);color:#2b2000}
+.btn:disabled{opacity:.5;cursor:default}
+.wrap{max-width:1100px;margin:auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.login{max-width:380px;margin:60px auto}
+.login label{display:block;font-weight:700;margin:10px 0 4px}
+.login input{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;min-height:44px}
+.err{color:var(--red);font-weight:700;min-height:1.4em;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;text-align:start}
+.stat b{display:block;font-size:20px}
+.stat{padding:8px 10px;font-size:13px}
+.stat.on{outline:3px solid var(--gold)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bar select,.bar input{padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;min-height:42px;background:#fff}
+.bar input{flex:1;min-width:180px}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;cursor:pointer}
+.row:hover{border-color:var(--green)}
+.kind{font-weight:800;border-radius:10px;padding:4px 8px;background:var(--soft);font-size:13px;white-space:nowrap}
+.ttl{font-weight:700}
+.mut{color:var(--mut);font-size:13px}
+.ost{border-radius:99px;padding:3px 10px;font-weight:800;font-size:13px;white-space:nowrap}
+.ost.new{background:#fff4cc;color:#6b5000}.ost.sent{background:#e3efff;color:#0b3d91}.ost.confirmed{background:#dff3e4;color:#0c5a2a}.ost.done{background:#e6e6e6;color:#333}.ost.cancelled{background:#fde2e0;color:#8c1d18}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);max-height:90vh}
+dialog::backdrop{background:#0008}
+.dh{background:var(--deep);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:8px}
+.dh b{flex:1}
+.db{padding:14px 16px;overflow:auto;max-height:calc(90vh - 60px)}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;margin-bottom:12px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600;word-break:break-word}
+.sts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.sts button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 12px;min-height:40px;font-weight:700;cursor:pointer}
+.sts button.on{background:var(--green);color:#fff;border-color:var(--green)}
+textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acts a{text-decoration:none}
+.ev{font-size:13px;color:var(--mut);border-inline-start:3px solid var(--line);padding-inline-start:8px;margin:4px 0}
+.empty{text-align:center;padding:40px 10px;color:var(--mut)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#10261a;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:99}
+.toast.err{background:var(--red)}
+.cfg{background:#fff4cc;border:1px solid #f0d77a;border-radius:14px;padding:12px;margin:20px auto;max-width:520px}
+@media(max-width:560px){.row{grid-template-columns:1fr auto}.row .kind{grid-column:1/-1;justify-self:start}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* لوحة تحكم كارت الخير – للموظفين بس. بتستخدم المفتاح العام (anon) + تسجيل دخول؛
+   الصلاحيات الحقيقية بتتحدد في قاعدة البيانات (RLS)، مش هنا. */
+const CLOUD={url:'https://rvzzatgkrfsyrwlkkrop.supabase.co',key:'sb_publishable_T3N6-1la1FerUGpfnxrbxA_n0lO7mju'};
+const KIND={BK:'حجز عيادة',OR:'طلب متجر',RS:'حجز عرض',SV:'خدمات'};
+const ST={new:'جديد',sent:'اتبعت واتساب',confirmed:'مؤكد',done:'مكتمل',cancelled:'ملغي'};
+const WORLD={dental:'عالم الأسنان',edu:'عالم التعليم',services:'عالم الخدمات'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>new Date(d).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'});
+const toast=(m,t)=>{const d=document.createElement('div');d.className='toast '+(t||'');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
+const base=()=>CLOUD.url.replace(/\/$/,'');
+let S=null; // session in sessionStorage only (cleared when the tab closes)
+try{S=JSON.parse(sessionStorage.getItem('kk_admin')||'null')}catch(e){}
+const saveS=()=>{try{S?sessionStorage.setItem('kk_admin',JSON.stringify(S)):sessionStorage.removeItem('kk_admin')}catch(e){}};
+let F={status:'',kind:'',q:''},ROWS=[],ME=null,TIMER=null;
+
+async function auth(grant,body){
+  const r=await fetch(base()+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{'Content-Type':'application/json',apikey:CLOUD.key},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw Object.assign(new Error(j.error_description||j.msg||'login'),{status:r.status});
+  S={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user&&j.user.id,email:j.user&&j.user.email};saveS();
+}
+async function api(path,opt={}){
+  if(S&&Date.now()>S.exp-60000){try{await auth('refresh_token',{refresh_token:S.rt})}catch(e){logout('انتهت الجلسة، ادخل تاني');throw e}}
+  const r=await fetch(base()+path,{...opt,headers:{'Content-Type':'application/json',apikey:CLOUD.key,...(S?{Authorization:'Bearer '+S.at}:{}),...(opt.headers||{})}});
+  if(r.status==401){logout('انتهت الجلسة، ادخل تاني');throw new Error('401')}
+  if(!r.ok)throw Object.assign(new Error('http '+r.status),{status:r.status});
+  return r.status==204?null:r.json();
+}
+function logout(msg){if(S&&S.at)fetch(base()+'/auth/v1/logout',{method:'POST',headers:{apikey:CLOUD.key,Authorization:'Bearer '+S.at}}).catch(()=>{});S=null;ME=null;saveS();clearInterval(TIMER);loginView(msg)}
+
+function loginView(msg){
+  if(!CLOUD.url||!CLOUD.key){$('#app').innerHTML=`<div class="cfg"><b>لوحة التحكم لسه مش متوصلة بقاعدة البيانات.</b><br>بعد إنشاء مشروع Supabase، اكتب رابط المشروع والمفتاح العام (anon) في أول السكريبت.</div>`;return}
+  $('#app').innerHTML=`<div class="login card"><h2 style="margin-top:0">لوحة تحكم كارت الخير</h2>
+  <form id="lf" novalidate><label for="em">الإيميل</label><input id="em" type="email" autocomplete="username" required dir="ltr">
+  <label for="pw">كلمة السر</label><input id="pw" type="password" autocomplete="current-password" required dir="ltr">
+  <div class="err" id="le">${esc(msg||'')}</div><button class="btn" style="width:100%;margin-top:6px" id="lb">دخول</button></form>
+  <a class="btn ghost back" href="index.html#my-orders" style="width:100%;margin-top:10px;color:var(--green)">→ رجوع للتطبيق</a></div>`;
+  $('#lf').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim(),pw=$('#pw').value;
+    if(!em||!pw){$('#le').textContent='اكتب الإيميل وكلمة السر';return}
+    $('#lb').disabled=true;$('#le').textContent='';
+    try{await auth('password',{email:em,password:pw});await boot()}
+    catch(err){$('#le').textContent=err.status==400?'الإيميل أو كلمة السر غلط':'مش قادر أوصل للسيرفر، جرّب تاني';$('#lb').disabled=false}};
+}
+
+async function boot(){
+  try{const me=await api('/rest/v1/staff?select=full_name,role&user_id=eq.'+encodeURIComponent(S.uid));ME=me[0]||null}catch(e){return}
+  if(!ME){logout('الحساب ده مش متسجل كموظف');return}
+  $('#app').innerHTML=`<header><h1>لوحة التحكم</h1><small>${esc(ME.full_name)} · ${ME.role=='admin'?'مدير':'موظف'}</small><span class="sp"></span><a class="btn ghost" href="index.html" style="color:#fff">→ التطبيق</a><button class="btn ghost" id="rf">تحديث</button><button class="btn ghost" id="lo">خروج</button></header>
+  <main class="wrap"><div class="stats" id="stats"></div>
+  <div class="bar"><select id="fk" aria-label="النوع"><option value="">كل الأنواع</option>${Object.entries(KIND).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+  <input id="fq" type="search" placeholder="دوّر بالرقم المرجعي أو الاسم أو الموبايل" aria-label="بحث"></div>
+  <div class="list" id="list"><div class="empty">بيحمّل…</div></div></main>
+  <dialog id="dd"></dialog>`;
+  $('#lo').onclick=()=>logout();$('#rf').onclick=()=>load();
+  $('#fk').onchange=e=>{F.kind=e.target.value;load()};
+  let t;$('#fq').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{F.q=e.target.value.trim();load()},350)};
+  await load();clearInterval(TIMER);TIMER=setInterval(()=>{if(!$('#dd').open)load(true)},60000);
+}
+
+async function load(quiet){
+  let q='/rest/v1/orders?select=id,ref,kind,status,world,title,customer_name,phone,total_egp,created_at,updated_at&order=created_at.desc&limit=200';
+  if(F.kind)q+='&kind=eq.'+F.kind;
+  if(F.q){const v=F.q.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[(),*]/g,'');q+='&or=('+['ref','customer_name','phone'].map(c=>c+'.ilike.*'+encodeURIComponent(v)+'*').join(',')+')'}
+  try{ROWS=await api(q)}catch(e){if(!quiet)toast('مش قادر أحمّل الطلبات','err');return}
+  renderStats();renderList();
+}
+function renderStats(){
+  const c={};ROWS.forEach(r=>c[r.status]=(c[r.status]||0)+1);
+  $('#stats').innerHTML=[['','الكل',ROWS.length],...Object.entries(ST).map(([k,v])=>[k,v,c[k]||0])].map(([k,v,n])=>`<button class="stat ${F.status==k?'on':''}" data-st="${k}"><span>${v}</span><b>${n}</b></button>`).join('');
+  $('#stats').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{F.status=b.dataset.st;renderStats();renderList()});
+}
+function renderList(){
+  const rows=ROWS.filter(r=>!F.status||r.status==F.status);
+  $('#list').innerHTML=rows.length?rows.map(r=>`<div class="card row" tabindex="0" data-id="${r.id}"><span class="kind">${KIND[r.kind]}</span>
+   <div><div class="ttl">${esc(r.title)}</div><div class="mut"><bdi>${esc(r.ref)}</bdi> · ${esc(r.customer_name||'—')} · ${fmt(r.created_at)}</div></div>
+   <span class="ost ${r.status}">${ST[r.status]}</span></div>`).join(''):`<div class="empty">مفيش طلبات هنا</div>`;
+  $('#list').querySelectorAll('[data-id]').forEach(el=>{el.onclick=()=>openOrder(+el.dataset.id);el.onkeydown=e=>{if(e.key=='Enter')openOrder(+el.dataset.id)}});
+}
+const DL={svc:'الخدمة',date:'اليوم',period:'الفترة',who:'الزيارة',age:'سن الطفل',note:'ملاحظة',wa:'واتساب',store:'المتجر',sub:'المنتجات',ship:'الشحن',offer:'العرض',opt:'الاختيار',q:'العدد',type:'النوع',field:'المجال',desc:'التفاصيل'};
+const WHO={me:'ليه',child:'لطفله',other:'لحد تاني'};
+function detailRows(d){return Object.entries(d||{}).filter(([k,v])=>v!=null&&v!==''&&!(Array.isArray(v)&&!v.length)).map(([k,v])=>{
+  if(k=='items')return `<dt>المنتجات</dt><dd>${v.map(i=>esc(i.n)+' × '+i.q+(i.p?' ('+i.p*i.q+' ج.م)':'')).join('<br>')}</dd>`;
+  if(k=='addons')return `<dt>كمّل الشنطة</dt><dd>${v.map(i=>esc(i.n)+' ('+i.p+' ج.م)').join('<br>')}</dd>`;
+  if(k=='who')v=WHO[v]||v; if(k=='wa')v=v?'أيوه':'لأ'; if(k=='store')v=WORLD[v]||v;
+  return `<dt>${esc(DL[k]||k)}</dt><dd>${esc(typeof v=='object'?JSON.stringify(v):v)}</dd>`}).join('')}
+
+async function openOrder(id){
+  const d=$('#dd');let o,ev;
+  try{[o]=await api('/rest/v1/orders?select=*&id=eq.'+id);ev=await api('/rest/v1/order_events?select=status,note,created_at&order_id=eq.'+id+'&order=created_at.asc')}catch(e){toast('مش قادر أفتح الطلب','err');return}
+  if(!o)return;
+  const wa=o.phone?'https://wa.me/2'+o.phone+'?text='+encodeURIComponent('أهلًا '+(o.customer_name||'')+'، بخصوص '+KIND[o.kind]+' رقم '+o.ref+' – كارت الخير'):'';
+  d.innerHTML=`<div class="dh"><b>${KIND[o.kind]} · <bdi>${esc(o.ref)}</bdi></b><button class="btn ghost" id="dx" aria-label="قفل">✕</button></div>
+  <div class="db"><dl class="kv"><dt>العنوان</dt><dd>${esc(o.title)}</dd><dt>العالم</dt><dd>${WORLD[o.world]||''}</dd>
+  <dt>الاسم</dt><dd>${esc(o.customer_name||'— (اتشال بعد ١٨٠ يوم)')}</dd><dt>الموبايل</dt><dd dir="ltr" style="text-align:end">${esc(o.phone||'—')}</dd>
+  ${o.governorate?`<dt>المحافظة</dt><dd>${esc(o.governorate)}</dd>`:''}${o.address?`<dt>العنوان</dt><dd>${esc(o.address)}</dd>`:''}
+  ${o.total_egp!=null?`<dt>الإجمالي</dt><dd>${o.total_egp} ج.م</dd>`:''}${detailRows(o.details)}<dt>اتعمل</dt><dd>${fmt(o.created_at)}</dd></dl>
+  <b>الحالة</b><div class="sts">${Object.entries(ST).map(([k,v])=>`<button data-s="${k}" class="${o.status==k?'on':''}">${v}</button>`).join('')}</div>
+  <label for="sn"><b>ملاحظة داخلية</b> <span class="mut">(مش بتظهر للعميل)</span></label><textarea id="sn" maxlength="500">${esc(o.staff_note||'')}</textarea>
+  <div class="acts"><button class="btn" id="sv">حفظ</button>${o.phone?`<a class="btn gold" href="${wa}" target="_blank" rel="noopener">واتساب العميل</a><a class="btn ghost" href="tel:${esc(o.phone)}">اتصال</a>`:''}</div>
+  <h4>السجل</h4>${ev.map(e=>`<div class="ev">${ST[e.status]} · ${fmt(e.created_at)}</div>`).join('')}</div>`;
+  let ns=o.status;
+  d.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ns=b.dataset.s;d.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b))});
+  $('#dx').onclick=()=>d.close();
+  $('#sv').onclick=async()=>{const b=$('#sv');b.disabled=true;
+    try{await api('/rest/v1/orders?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:ns,staff_note:$('#sn').value.trim()||null})});toast('اتحفظ ✓');d.close();load(true)}
+    catch(e){toast('ما اتحفظش، جرّب تاني','err');b.disabled=false}};
+  d.showModal();
+}
+
+if(S&&S.at&&CLOUD.url)boot();else loginView();
+</script>
+</body>
+</html>

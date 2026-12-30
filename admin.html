@@ -62,6 +62,8 @@ textarea{width:100%;min-height:70px;border:1.5px solid var(--line);border-radius
 .toast.err{background:var(--red)}
 .cfg{background:#fff4cc;border:1px solid #f0d77a;border-radius:14px;padding:12px;margin:20px auto;max-width:520px}
 @media(max-width:560px){.row{grid-template-columns:1fr auto}.row .kind{grid-column:1/-1;justify-self:start}}
+header{flex-wrap:wrap;row-gap:8px}header .btn{white-space:nowrap}
+@media(max-width:600px){header h1{font-size:18px}}
 </style>
 </head>
 <body>
@@ -115,16 +117,31 @@ function loginView(msg){
 async function boot(){
   try{const me=await api('/rest/v1/staff?select=full_name,role&user_id=eq.'+encodeURIComponent(S.uid));ME=me[0]||null}catch(e){return}
   if(!ME){logout('الحساب ده مش متسجل كموظف');return}
-  $('#app').innerHTML=`<header><h1>لوحة التحكم</h1><small>${esc(ME.full_name)} · ${ME.role=='admin'?'مدير':'موظف'}</small><span class="sp"></span><a class="btn ghost" href="index.html" style="color:#fff">→ التطبيق</a><button class="btn ghost" id="rf">تحديث</button><button class="btn ghost" id="lo">خروج</button></header>
+  $('#app').innerHTML=`<header><h1>لوحة التحكم</h1><small>${esc(ME.full_name)} · ${ME.role=='admin'?'مدير':'موظف'}</small><span class="sp"></span><a class="btn ghost" href="index.html" style="color:#fff">→ التطبيق</a><button class="btn ghost" id="fb">⭐ التقييمات</button><button class="btn ghost" id="rf">تحديث</button><button class="btn ghost" id="lo">خروج</button></header>
   <main class="wrap"><div class="stats" id="stats"></div>
   <div class="bar"><select id="fk" aria-label="النوع"><option value="">كل الأنواع</option>${Object.entries(KIND).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
   <input id="fq" type="search" placeholder="دوّر بالرقم المرجعي أو الاسم أو الموبايل" aria-label="بحث"></div>
   <div class="list" id="list"><div class="empty">بيحمّل…</div></div></main>
   <dialog id="dd"></dialog>`;
-  $('#lo').onclick=()=>logout();$('#rf').onclick=()=>load();
+  $('#lo').onclick=()=>logout();$('#fb').onclick=openFeedback;$('#rf').onclick=()=>load();
   $('#fk').onchange=e=>{F.kind=e.target.value;load()};
   let t;$('#fq').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{F.q=e.target.value.trim();load()},350)};
   await load();clearInterval(TIMER);TIMER=setInterval(()=>{if(!$('#dd').open)load(true)},60000);
+}
+
+async function openFeedback(){const d=$('#dd');d.innerHTML='<div style="padding:18px">بيحمّل…</div>';if(!d.open)d.showModal();
+  let R=[];try{R=await api('/rest/v1/app_feedback?select=id,stars,comment,likes,page,handled,created_at&order=created_at.desc&limit=200')}catch(e){d.innerHTML=`<div style="padding:18px"><p>مقدرتش أجيب التقييمات${e.status==404?' — جدول التقييمات لسه ما اتعملش في Supabase':''}.</p><button class="btn" onclick="this.closest('dialog').close()">قفل</button></div>`;return}
+  const n=R.length,avg=n?(R.reduce((a,r)=>a+r.stars,0)/n):0,c=[5,4,3,2,1].map(k=>[k,R.filter(r=>r.stars==k).length]);
+  const L={};R.forEach(r=>(r.likes||[]).forEach(x=>L[x]=(L[x]||0)+1));
+  d.innerHTML=`<div class="dh"><b>⭐ تقييمات التطبيق</b><button class="btn ghost" id="fx" aria-label="قفل" style="color:inherit">✕</button></div><div style="padding:0 18px 18px">
+  <p style="font-size:30px;margin:6px 0"><b>${n?avg.toFixed(1):'—'}</b> <span style="color:#F2B705">★</span> <small style="font-size:14px">من ${n} تقييم</small></p>
+  ${c.map(([k,v])=>`<div style="display:flex;gap:8px;align-items:center;font-size:13px"><span style="width:28px">${k}★</span><span style="flex:1;height:8px;background:#eee;border-radius:9px;overflow:hidden"><i style="display:block;height:100%;width:${n?v/n*100:0}%;background:#F2B705"></i></span><span style="width:28px">${v}</span></div>`).join('')}
+  ${Object.keys(L).length?`<p style="margin:12px 0 4px"><b>اتذكر أكتر:</b> ${Object.entries(L).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(k)+' ('+v+')').join('، ')}</p>`:''}
+  <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">${R.map(r=>`<div class="card" style="padding:10px 12px;${r.handled?'opacity:.55':''}"><div style="display:flex;justify-content:space-between;gap:8px"><b style="color:#d99400">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</b><small>${new Date(r.created_at).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}</small></div>
+   ${r.likes&&r.likes.length?`<small>${r.stars>=4?'عجبه':'محتاج تحسين'}: ${r.likes.map(esc).join('، ')}</small>`:''}${r.comment?`<p style="margin:6px 0 0;white-space:pre-wrap">${esc(r.comment)}</p>`:''}
+   ${r.handled?'<small>✓ اتشاف</small>':`<button class="btn ghost" style="color:inherit;margin-top:6px" data-fh="${r.id}">✓ علّم إنه اتشاف</button>`}</div>`).join('')||'<p>لسه مفيش تقييمات.</p>'}</div></div>`;
+  $('#fx').onclick=()=>d.close();
+  d.querySelectorAll('[data-fh]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await api('/rest/v1/app_feedback?id=eq.'+b.dataset.fh,{method:'PATCH',body:JSON.stringify({handled:true}),headers:{Prefer:'return=minimal'}});openFeedback()}catch(e){b.disabled=false;alert('مقدرتش أحفظ')}});
 }
 
 async function load(quiet){
@@ -146,7 +163,7 @@ function renderList(){
    <span class="ost ${r.status}">${ST[r.status]}</span></div>`).join(''):`<div class="empty">مفيش طلبات هنا</div>`;
   $('#list').querySelectorAll('[data-id]').forEach(el=>{el.onclick=()=>openOrder(+el.dataset.id);el.onkeydown=e=>{if(e.key=='Enter')openOrder(+el.dataset.id)}});
 }
-const DL={svc:'الخدمة',date:'اليوم',period:'الفترة',who:'الزيارة',age:'سن الطفل',note:'ملاحظة',wa:'واتساب',store:'المتجر',sub:'المنتجات',ship:'الشحن',offer:'العرض',opt:'الاختيار',q:'العدد',type:'النوع',field:'المجال',desc:'التفاصيل'};
+const DL={svc:'الخدمة',date:'اليوم',period:'الفترة',who:'الزيارة',age:'سن الطفل',note:'ملاحظة',wa:'واتساب',store:'المتجر',sub:'المنتجات',ship:'الشحن',offer:'العرض',opt:'الاختيار',q:'العدد',type:'النوع',field:'المجال',work:'نوع الشغل',event:'المناسبة',event_date:'ميعاد المناسبة',guests:'عدد المعازيم',needs:'محتاج',desc:'التفاصيل'};
 const WHO={me:'ليه',child:'لطفله',other:'لحد تاني'};
 function detailRows(d){return Object.entries(d||{}).filter(([k,v])=>v!=null&&v!==''&&!(Array.isArray(v)&&!v.length)).map(([k,v])=>{
   if(k=='items')return `<dt>المنتجات</dt><dd>${v.map(i=>esc(i.n)+' × '+i.q+(i.p?' ('+i.p*i.q+' ج.م)':'')).join('<br>')}</dd>`;

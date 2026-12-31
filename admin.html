@@ -117,18 +117,36 @@ function loginView(msg){
 async function boot(){
   try{const me=await api('/rest/v1/staff?select=full_name,role&user_id=eq.'+encodeURIComponent(S.uid));ME=me[0]||null}catch(e){return}
   if(!ME){logout('الحساب ده مش متسجل كموظف');return}
-  $('#app').innerHTML=`<header><h1>لوحة التحكم</h1><small>${esc(ME.full_name)} · ${ME.role=='admin'?'مدير':'موظف'}</small><span class="sp"></span><a class="btn ghost" href="index.html" style="color:#fff">→ التطبيق</a><button class="btn ghost" id="fb">⭐ التقييمات</button><button class="btn ghost" id="rf">تحديث</button><button class="btn ghost" id="lo">خروج</button></header>
+  $('#app').innerHTML=`<header><h1>لوحة التحكم</h1><small>${esc(ME.full_name)} · ${ME.role=='admin'?'مدير':'موظف'}</small><span class="sp"></span><a class="btn ghost" href="index.html" style="color:#fff">→ التطبيق</a><button class="btn ghost" id="vz">📊 الزوار</button><button class="btn ghost" id="fb">⭐ التقييمات</button><button class="btn ghost" id="rf">تحديث</button><button class="btn ghost" id="lo">خروج</button></header>
   <main class="wrap"><div class="stats" id="stats"></div>
   <div class="bar"><select id="fk" aria-label="النوع"><option value="">كل الأنواع</option>${Object.entries(KIND).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
   <input id="fq" type="search" placeholder="دوّر بالرقم المرجعي أو الاسم أو الموبايل" aria-label="بحث"></div>
   <div class="list" id="list"><div class="empty">بيحمّل…</div></div></main>
   <dialog id="dd"></dialog>`;
-  $('#lo').onclick=()=>logout();$('#fb').onclick=openFeedback;$('#rf').onclick=()=>load();
+  $('#lo').onclick=()=>logout();$('#fb').onclick=openFeedback;$('#vz').onclick=openVisits;$('#rf').onclick=()=>load();
   $('#fk').onchange=e=>{F.kind=e.target.value;load()};
   let t;$('#fq').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{F.q=e.target.value.trim();load()},350)};
   await load();clearInterval(TIMER);TIMER=setInterval(()=>{if(!$('#dd').open)load(true)},60000);
 }
 
+const PGN={home:'الرئيسية',dental:'عالم الأسنان','dental-store':'متجر الأسنان','dental-more':'اعرف أكتر (أسنان)',edu:'عالم التعليم','edu-store':'متجر التعليم','edu-more':'اعرف أكتر (تعليم)',services:'عالم الخدمات',health:'عالم الصحة',me:'عالمي','my-orders':'طلباتي',other:'صفحات تانية'};
+async function openVisits(){const d=$('#dd');d.innerHTML='<div style="padding:18px">بيحمّل…</div>';if(!d.open)d.showModal();
+  const cai=x=>new Date(x.toLocaleString('en-US',{timeZone:'Africa/Cairo'})),iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+  const t=cai(new Date()),from=new Date(t);from.setDate(t.getDate()-29);
+  let R=[];try{R=await api('/rest/v1/page_hits?select=day,page,views,sessions,visitors&day=gte.'+iso(from)+'&order=day.asc&limit=2000')}catch(e){d.innerHTML=`<div style="padding:18px"><p>مقدرتش أجيب الأرقام${e.status==404?' — جدول الزوار لسه ما اتعملش في Supabase':''}.</p><button class="btn" onclick="this.closest('dialog').close()">قفل</button></div>`;return}
+  const days=[];for(let i=29;i>=0;i--){const x=new Date(t);x.setDate(t.getDate()-i);days.push(iso(x))}
+  const A=Object.fromEntries(R.filter(r=>r.page=='_all').map(r=>[r.day,r])),P={};R.filter(r=>r.page!='_all').forEach(r=>P[r.page]=(P[r.page]||0)+r.views);
+  const sum=(n,k)=>days.slice(-n).reduce((s,x)=>s+((A[x]||{})[k]||0),0),mx=Math.max(1,...days.map(x=>(A[x]||{}).visitors||0));
+  const top=Object.entries(P).sort((a,b)=>b[1]-a[1]),tv=top.reduce((s,x)=>s+x[1],0)||1;
+  d.innerHTML=`<div class="dh"><b>📊 الزوار</b><button class="btn ghost" id="vx" aria-label="قفل" style="color:inherit">✕</button></div><div style="padding:0 18px 18px">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 14px">${[['النهارده',1],['آخر ٧ أيام',7],['آخر ٣٠ يوم',30]].map(([l,n])=>`<div class="card" style="padding:10px;text-align:center"><b style="font-size:24px">${sum(n,'visitors')}</b><div style="font-size:12px">زائر · ${l}</div><small style="opacity:.7">${sum(n,'sessions')} زيارة</small></div>`).join('')}</div>
+  <p style="margin:0 0 6px"><b>الزوار كل يوم (آخر ٣٠ يوم)</b></p>
+  <div style="display:flex;align-items:flex-end;gap:2px;height:120px;direction:ltr;border-bottom:1px solid #ccc">${days.map(x=>{const v=(A[x]||{}).visitors||0;return `<div title="${x}: ${v}" style="flex:1;height:${Math.max(v?4:0,v/mx*100)}%;background:#F2B705;border-radius:3px 3px 0 0"></div>`}).join('')}</div>
+  <div style="display:flex;justify-content:space-between;direction:ltr;font-size:11px;opacity:.7"><span>${days[0].slice(5)}</span><span>${days[29].slice(5)}</span></div>
+  <p style="margin:16px 0 6px"><b>أكتر الأماكن زيارة (٣٠ يوم)</b></p>
+  ${top.length?top.map(([k,v])=>`<div style="display:flex;gap:8px;align-items:center;font-size:13px;margin:4px 0"><span style="width:130px">${esc(PGN[k]||k)}</span><span style="flex:1;height:8px;background:#eee;border-radius:9px;overflow:hidden"><i style="display:block;height:100%;width:${v/tv*100}%;background:#0a4a22"></i></span><span style="width:40px;text-align:left">${v}</span></div>`).join(''):'<p>لسه مفيش زيارات.</p>'}
+  <p style="font-size:12px;opacity:.7;margin-top:14px">«زائر» = جهاز فتح التطبيق في اليوم ده (رقم تقريبي). الأيام بتتجمع، فنفس الشخص لو دخل يومين بيتحسب مرتين. مفيش أي بيانات عن مين الزائر.</p></div>`;
+  $('#vx').onclick=()=>d.close()}
 async function openFeedback(){const d=$('#dd');d.innerHTML='<div style="padding:18px">بيحمّل…</div>';if(!d.open)d.showModal();
   let R=[];try{R=await api('/rest/v1/app_feedback?select=id,stars,comment,likes,page,handled,created_at&order=created_at.desc&limit=200')}catch(e){d.innerHTML=`<div style="padding:18px"><p>مقدرتش أجيب التقييمات${e.status==404?' — جدول التقييمات لسه ما اتعملش في Supabase':''}.</p><button class="btn" onclick="this.closest('dialog').close()">قفل</button></div>`;return}
   const n=R.length,avg=n?(R.reduce((a,r)=>a+r.stars,0)/n):0,c=[5,4,3,2,1].map(k=>[k,R.filter(r=>r.stars==k).length]);

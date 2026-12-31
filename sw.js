@@ -1,5 +1,5 @@
 /* كارت الخير – service worker. VERSION changes on every build so old caches are dropped. */
-const V='kk-202612301149';
+const V='kk-202612310322';
 const CORE=['./','./index.html','./manifest.webmanifest','./logo.png','./logo-sm.png','./dental-logo.png','./dental-poster.jpg','./edu-logo.png','./svc-logo.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)))});
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});

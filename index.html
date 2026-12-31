@@ -540,6 +540,11 @@ async function cloudRpc(fn,body){const c=new AbortController(),t=setTimeout(()=>
 function cloudSave(p){if(!CLOUD.url||!CLOUD.key)return;
  cloudRpc('submit_order',{p}).then(()=>{const o=ORD.find(x=>x.ref==p.ref);if(o){o.cloud=1;saveOrd()}})
  .catch(e=>{if(!(e.status>=400&&e.status<500)&&!CQ.some(x=>x.ref==p.ref))CQ.push(p)})}
+/* عدّاد زيارات مجهول: اسم الصفحة بس + هل دي أول زيارة النهارده/أول مرة في الجلسة. مفيش أي معرّف. */
+const HITP=new Set();
+function hitCount(pg){if(!CLOUD.url||!CLOUD.key||HITP.has(pg)||!/github\.io$|kartelkheer/.test(location.hostname))return;HITP.add(pg);
+ let s=false,v=false;try{if(!sessionStorage.getItem('kk_s')){sessionStorage.setItem('kk_s','1');s=true}const d=new Date().toISOString().slice(0,10);if(localStorage.getItem('kk_vd')!==d){localStorage.setItem('kk_vd',d);v=true}}catch(e){}
+ cloudRpc('hit',{p:{page:pg,s,v}}).catch(()=>{})}
 function cloudFlush(){if(!navigator.onLine)return;CQ.splice(0).forEach(cloudSave)}
 addEventListener('online',cloudFlush);setInterval(cloudFlush,60000);
 let TRACKED=0;
@@ -1683,6 +1688,7 @@ function render(){
   document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t==tab));
   const h=location.hash.slice(1);if(SUB.includes(h))document.getElementById(h)?.scrollIntoView();
   cartBar();
+  {const h0=location.hash.slice(1)||'home';hitCount(SUB.includes(h0)?'dental-more':h0)}
 }
 let cur='';
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(SUB.includes(h)&&cur=='dental-more'){document.getElementById(h)?.scrollIntoView({behavior:'smooth'});return}
@@ -1773,7 +1779,7 @@ cur=location.hash.slice(1);render();navSave();netBanner();
 </style>
 <script>
 (function(){
- /* build 202612301149 */
+ /* build 202612310322 */
  if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{
    const ask=w=>{if(document.getElementById('updb'))return;const d=document.createElement('div');d.id='updb';d.innerHTML='<span>فيه نسخة جديدة من التطبيق</span><button>حدّث دلوقتي</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip')};document.body.appendChild(d)};
    if(reg.waiting&&navigator.serviceWorker.controller)ask(reg.waiting);
